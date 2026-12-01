@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.picto-routine.local/prompts/localise-labels/1.0.0/output.schema.json",
+  "title": "localise-labels stage 2 output",
+  "description": "Stage 2 of the two-stage harness (LLM-06): one short label per stage 1 step, in the target locale, plus a routine title. The harness also requires exactly one label per step.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "labels"],
+  "properties": {
+    "title": { "$ref": "#/$defs/label" },
+    "labels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": { "$ref": "#/$defs/label" }
+    }
+  },
+  "$defs": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "\\S"
+    }
+  }
+}

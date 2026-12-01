@@ -1,0 +1,182 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Schema validation
+        run: pnpm schema:validate
+
+      - name: Test
+        run: pnpm test
+
+      # Interim eval check (ADR-0082 point 5) until the S-31 eval runner exists.
+      # Runs the symbols and LLM suites on their own, uncached, so the gate is visible
+      # as a separate step. The LLM suite blocks outbound network in its setup file and
+      # a test fails if that guard is missing. Reports no quality score; S-31 replaces it.
+      - name: Interim eval check (ADR-0082)
+        env:
+          TURBO_FORCE: 'true'
+        run: pnpm turbo run test --filter=@picto/symbols --filter=@picto/llm
+
+      # Validates the compose files without pulling images or starting containers.
+      # The values are placeholders so interpolation succeeds; they are not secrets.
+      - name: Compose config
+        env:
+          PICTO_DEV_POSTGRES_PASSWORD: ci-placeholder
+          PICTO_DEV_S3_ACCESS_KEY_ID: ci-placeholder
+          PICTO_DEV_S3_SECRET_ACCESS_KEY: ci-placeholder
+          PICTO_DEV_LLM_MODEL: ci-placeholder
+          PICTO_DEV_EMBEDDING_MODEL: ci-placeholder
+          PICTO_DEV_STT_MODEL: ci-placeholder
+        run: |
+          docker compose -f infra/compose/dev.yml config --quiet
+          docker compose -f infra/compose/models.yml config --quiet
+          docker compose -f infra/docker/compose.staging.yml --env-file infra/docker/.env.staging.example config --quiet
+
+  # Database tests (pnpm test:db) against the dev stack's PostgreSQL with pgvector and its
+  # S3-compatible store, started from infra/compose/dev.yml so CI uses the same pinned images,
+  # init script and buckets as a laptop. `pnpm dev:env` writes random throwaway credentials to
+  # the gitignored infra/compose/.env and prints only the path. Only postgres and s3 start: no
+  # model service and no outside API. Runs one turbo task at a time, like the local serial
+  # run, so the database tests of different packages do not compete for the same database.
+  db:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Stack credentials
+        run: pnpm dev:env
+
+      - name: Start PostgreSQL and S3
+        run: |
+          compose() {
+            docker compose -f infra/compose/dev.yml --env-file infra/compose/.env "$@"
+          }
+          attempt=1
+          until compose up --detach --wait postgres s3; do
+            if [ "$attempt" -ge 5 ]; then
+              echo "compose up failed after $attempt attempts"
+              exit 1
+            fi
+            echo "compose up failed (attempt $attempt); retrying"
+            compose down --remove-orphans || true
+            sleep $((attempt * 4))
+            attempt=$((attempt + 1))
+          done
+          set -a
+          # shellcheck disable=SC1091
+          . infra/compose/.env
+          set +a
+          ready=1
+          until compose exec -T -e PGPASSWORD="$PICTO_DEV_POSTGRES_PASSWORD" postgres \
+            psql -U picto -d picto -c 'SELECT 1' >/dev/null; do
+            if [ "$ready" -ge 30 ]; then
+              echo "PostgreSQL did not answer SELECT 1"
+              exit 1
+            fi
+            sleep 2
+            ready=$((ready + 1))
+          done
+          compose --profile init run --rm s3-init
+
+      - name: Database tests
+        env:
+          TURBO_FORCE: 'true'
+        run: pnpm test:db --concurrency=1
+
+      - name: Stack logs
+        if: failure()
+        run: docker compose -f infra/compose/dev.yml --env-file infra/compose/.env logs --no-color postgres s3
+
+  # Playwright e2e with axe, Chromium and WebKit at phone and desktop size (DoD 8, A11Y-01).
+  # Vite serves the web app; the tests answer every API call with route fakes, so no API,
+  # model or outside network is used.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm --filter @picto/web exec playwright install --with-deps chromium webkit
+
+      - name: E2E
+        env:
+          CI: 'true'
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report/
+          retention-days: 7
+
+  # Production images for the laptop staging stack (docs/staging.md). Build only: this job
+  # does not push, deploy, or start the tunnel. linux/amd64 here; an Apple Silicon Mac builds
+  # linux/arm64 from the same Dockerfiles.
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build staging images
+        run: |
+          docker compose -f infra/docker/compose.staging.yml --env-file infra/docker/.env.staging.example build api
+          docker compose -f infra/docker/compose.staging.yml --env-file infra/docker/.env.staging.example build web
+          docker compose -f infra/docker/compose.staging.yml --env-file infra/docker/.env.staging.example --profile tunnel build cloudflared

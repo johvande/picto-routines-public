@@ -1,0 +1,31 @@
+/* Saved PDFs on this device (S-25). Logical properties only (I18N-04); touch targets of at
+   least 48px like the rest of the app (A11Y-01). */
+
+/* In the legacy layer with app.css (declared in styles/tokens.css): the cascade between the
+   legacy files stays as it was, and Tailwind utilities win over all of them. */
+@layer legacy {
+  .saved-pdfs-page {
+    max-inline-size: 48rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .saved-pdfs {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  .saved-pdfs li {
+    border-block-end: 1px solid #ccc;
+    padding-block: 0.5rem;
+  }
+
+  .saved-pdfs a,
+  .saved-pdfs button {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 3rem;
+    min-inline-size: 3rem;
+    margin-inline-end: 0.5rem;
+  }
+}

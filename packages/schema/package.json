@@ -1,0 +1,33 @@
+{
+  "name": "@picto/schema",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./routine.schema.json": "./routine.schema.json",
+    "./symbol.schema.json": "./symbol.schema.json",
+    "./routine-patch.schema.json": "./routine-patch.schema.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "generate": "tsx --conditions=development scripts/generate-types.ts",
+    "schema:validate": "tsx --conditions=development scripts/validate-fixtures.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "json-schema-to-typescript": "^16.0.0",
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "vitest": "^5.0.5"
+  }
+}

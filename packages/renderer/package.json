@@ -1,0 +1,42 @@
+{
+  "name": "@picto/renderer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:pdf": "vitest run src/golden",
+    "golden:update": "tsx --conditions=development scripts/update-goldens.ts",
+    "fonts:coverage": "tsx --conditions=development scripts/font-coverage.ts",
+    "spike": "tsx --conditions=development spike/run.ts"
+  },
+  "dependencies": {
+    "@myriaddreamin/typst-ts-node-compiler": "0.7.0",
+    "@napi-rs/canvas": "1.0.13",
+    "@picto/i18n": "workspace:*",
+    "@picto/schema": "workspace:*",
+    "@picto/symbols": "workspace:*",
+    "cldr-dates-full": "49.0.0",
+    "fontkit": "2.0.4",
+    "pdfjs-dist": "6.4.299"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/andika": "0.4.1",
+    "@expo-google-fonts/atkinson-hyperlegible": "0.4.1",
+    "@expo-google-fonts/noto-sans": "0.4.2",
+    "@types/fontkit": "2.0.9",
+    "@types/node": "^26.6.6",
+    "cldr-misc-full": "49.0.0",
+    "playwright-core": "1.64.1",
+    "tsx": "^4.23.15",
+    "vitest": "^5.0.5"
+  }
+}

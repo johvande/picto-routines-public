@@ -1,0 +1,151 @@
+# Local dev stack (S-03). Started by `pnpm dev`; see README "First run on macOS".
+#
+# Rules, enforced by infra/src/dev-compose.test.ts:
+# - Every image is pinned to an explicit version tag (no `latest`, no digests).
+# - No service calls an outside API: no outside URLs or hosts in env, commands or
+#   health checks, no model pulls at runtime, telemetry and update checks off.
+# - Host ports bind to 127.0.0.1 only.
+# Models are downloaded once, on purpose, with `pnpm dev:models` (models.yml).
+# Images come from public registries on the first start.
+#
+# Credentials come from infra/compose/.env, which `pnpm dev` generates (gitignored).
+
+name: picto-dev
+
+services:
+  postgres:
+    # BE-04: PostgreSQL with pgvector.
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: picto
+      POSTGRES_USER: picto
+      POSTGRES_PASSWORD: ${PICTO_DEV_POSTGRES_PASSWORD:?run pnpm dev to generate infra/compose/.env}
+    ports:
+      - '127.0.0.1:55432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'picto', '-d', 'picto']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  s3:
+    # BE-05: S3-compatible object store. Buckets are created by s3-init.
+    # Silo (pgsty), a maintained MinIO community fork with the same S3 API, MINIO_* env and mc.
+    # MinIO images left Docker Hub and Quay in 2026 (open questions S03-2).
+    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    command: ['server', '/data']
+    environment:
+      MINIO_ROOT_USER: ${PICTO_DEV_S3_ACCESS_KEY_ID:?run pnpm dev to generate infra/compose/.env}
+      MINIO_ROOT_PASSWORD: ${PICTO_DEV_S3_SECRET_ACCESS_KEY:?run pnpm dev to generate infra/compose/.env}
+      MINIO_BROWSER: 'off'
+      MINIO_UPDATE: 'off'
+      MINIO_CALLHOME_ENABLE: 'off'
+    ports:
+      - '127.0.0.1:59000:9000'
+    volumes:
+      - s3-data:/data
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  s3-init:
+    # One-shot: creates the two buckets. `pnpm dev` runs it after the stack is healthy.
+    # symbols: licensed symbol assets, anonymous read allowed (BE-05).
+    # private: photos and PDFs, no anonymous access (BE-05). Versioning stays off (never
+    # enabled here). Voice audio under stt-audio/ that a failed delete left behind expires
+    # after 1 day, noncurrent versions too (STT-03, open questions S27-8). The rule set is
+    # removed and added again on every run, so reruns do not stack duplicate rules.
+    image: pgsty/mc:RELEASE.2026-10-26T00-00-00Z
+    profiles: ['init']
+    depends_on:
+      s3:
+        condition: service_healthy
+    environment:
+      MC_HOST_local: http://${PICTO_DEV_S3_ACCESS_KEY_ID:?run pnpm dev to generate infra/compose/.env}:${PICTO_DEV_S3_SECRET_ACCESS_KEY:?run pnpm dev to generate infra/compose/.env}@s3:9000
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - >-
+        mc mb --ignore-existing local/symbols local/private &&
+        mc anonymous set download local/symbols &&
+        mc anonymous set none local/private &&
+        { mc ilm rule rm --all --force local/private >/dev/null 2>&1 || true; } &&
+        mc ilm rule add --prefix stt-audio/ --expire-days 1 --noncurrent-expire-days 1 local/private
+    restart: 'no'
+
+  llm:
+    # LLM-05: Ollama in dev. The API talks to it over the OpenAI-compatible /v1 API.
+    image: ollama/ollama:0.12.6
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      # The default 4096 tokens silently cuts the start of the step prompt (6.2k tokens for
+      # nl-BE); see infra/src/dev-compose.test.ts.
+      OLLAMA_CONTEXT_LENGTH: '16384'
+    ports:
+      - '127.0.0.1:51434:11434'
+    volumes:
+      - llm-models:/root/.ollama
+    healthcheck:
+      test: ['CMD', 'ollama', 'list']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  embeddings:
+    # PIC-05: self-hosted multilingual embedding model, served by a second Ollama
+    # instance with its own model volume (OpenAI-compatible /v1/embeddings).
+    image: ollama/ollama:0.12.6
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+    ports:
+      - '127.0.0.1:51435:11434'
+    volumes:
+      - embedding-models:/root/.ollama
+    healthcheck:
+      test: ['CMD', 'ollama', 'list']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  stt:
+    # STT-01: Whisper-class STT (Speaches, faster-whisper, OpenAI-compatible API).
+    # Offline: it only loads models already in the stt-models volume.
+    image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+    environment:
+      HF_HUB_OFFLINE: '1'
+      HF_HUB_CACHE: /home/ubuntu/.cache/huggingface/hub
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      ENABLE_UI: 'false'
+      GRADIO_ANALYTICS_ENABLED: 'False'
+      OTEL_SDK_DISABLED: 'true'
+    ports:
+      - '127.0.0.1:58000:8000'
+    volumes:
+      - stt-models:/home/ubuntu/.cache/huggingface/hub
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+# Model volumes have fixed names so models.yml writes into the same volumes.
+volumes:
+  postgres-data:
+  s3-data:
+  llm-models:
+    name: picto-dev-llm-models
+  embedding-models:
+    name: picto-dev-embedding-models
+  stt-models:
+    name: picto-dev-stt-models

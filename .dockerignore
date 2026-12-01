@@ -1,0 +1,15 @@
+# Build context for infra/docker/*.Dockerfile. Dependencies are installed inside the image
+# so a Mac build does not copy the host's (darwin) node_modules.
+.git
+**/.git
+**/node_modules
+**/dist
+**/.turbo
+**/coverage
+**/playwright-report
+**/test-results
+**/*.log
+.env
+.env.*
+imports
+**/.DS_Store

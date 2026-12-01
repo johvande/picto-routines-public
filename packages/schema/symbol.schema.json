@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.picto-routine.local/symbol/1.0.0/symbol.schema.json",
+  "title": "Symbol metadata record",
+  "description": "One symbol inside one imported symbol set version, as written by a symbol-set adapter import (PIC-02, PIC-03, PIC-07). Stored in PostgreSQL; the asset file lives in the public symbol bucket (BE-05).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "setId", "setVersion", "symbolId", "asset", "licence", "conceptIds", "keywords", "tags"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "setId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "setVersion": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "symbolId": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "format", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "format": { "enum": ["svg", "png"] },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bwVariantPath": { "type": "string" }
+      }
+    },
+    "licence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdxOrName", "attribution", "commercialUseCleared"],
+      "properties": {
+        "spdxOrName": { "description": "For example CC-BY-NC-2.0-BE or CC-BY-SA-4.0.", "type": "string" },
+        "attribution": { "description": "Exact credit line printed in the PDF footer and credits page (PIC-07, PDF-03).", "type": "string", "minLength": 1 },
+        "sourceUrl": { "type": "string", "format": "uri" },
+        "commercialUseCleared": {
+          "description": "False for Sclera until the signed agreement exists (PIC-08). Release builds refuse sets where this is false.",
+          "type": "boolean"
+        },
+        "modificationAllowed": { "type": "boolean" }
+      }
+    },
+    "conceptIds": {
+      "description": "Concept layer mapping. One symbol can serve more than one concept.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$" }
+    },
+    "keywords": {
+      "description": "Keywords per BCP 47 language tag, used by keyword retrieval and embedding text (PIC-04).",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "colour"],
+      "properties": {
+        "category": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "partOfDay": {
+          "type": "array",
+          "items": { "enum": ["morning", "midday", "afternoon", "evening", "night", "any"] }
+        },
+        "colour": { "enum": ["colour", "bw", "both"] }
+      }
+    }
+  }
+}

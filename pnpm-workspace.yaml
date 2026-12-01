@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+  - evals
+  - infra
+
+# Dependency install scripts are denied unless listed here as true.
+# esbuild (via tsx) works from its prebuilt platform package without its postinstall.
+allowBuilds:
+  esbuild: false
+
+# Security override (#141): eslint 10 pulls minimatch 10.x, which has a ReDoS advisory
+# (patched in 11.0.1). Dev tooling only; drop this once eslint depends on a patched range.
+overrides:
+  minimatch: ^11.0.1

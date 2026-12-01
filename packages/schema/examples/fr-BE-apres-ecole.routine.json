@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "1c7a3b8f-4d2e-4a9b-8c3f-6e5d4b3c2a02",
+  "childId": "8b2d0f3e-5c4a-4f7b-9e2d-3a4f5b6c7d02",
+  "workspaceId": null,
+  "title": "Après l'école, mercredi",
+  "locale": "fr-BE",
+  "partOfDay": "afternoon",
+  "steps": [
+    {
+      "id": "s1",
+      "conceptId": "meal.snack",
+      "label": "Goûter",
+      "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-gouter" },
+      "match": { "method": "account-default", "confidence": 0.97 },
+      "time": "15:30"
+    },
+    {
+      "id": "s2",
+      "conceptId": "sport.swimming-lesson",
+      "label": "Leçon de natation",
+      "symbol": { "kind": "unresolved" },
+      "match": {
+        "method": "hybrid-retrieval",
+        "confidence": 0.54,
+        "candidates": [
+          { "conceptId": "sport.swimming-lesson", "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-zwemles" }, "score": 0.54 },
+          { "conceptId": "sport.swimming", "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-zwemmen" }, "score": 0.51 },
+          { "conceptId": "place.swimming-pool", "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-zwembad" }, "score": 0.47 }
+        ]
+      },
+      "time": "16:30",
+      "durationMinutes": 45
+    },
+    {
+      "id": "s3",
+      "conceptId": "hygiene.shower",
+      "label": "Douche",
+      "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-douchen" },
+      "match": { "method": "hybrid-retrieval", "confidence": 0.91 }
+    },
+    {
+      "id": "s4",
+      "conceptId": "play.free-play",
+      "label": "Jouer",
+      "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-spelen" },
+      "match": { "method": "parent-pick", "confidence": 1 },
+      "notes": "Lego ou dessin"
+    }
+  ],
+  "layout": {
+    "template": "now-next",
+    "templateVersion": "1.0.0",
+    "paper": { "size": "A5", "orientation": "landscape" },
+    "options": { "doneBox": false, "cutLines": true, "showTimes": false, "colourMode": "bw" }
+  },
+  "provenance": {
+    "inputMode": "text",
+    "promptId": "parse-steps@0.1.0",
+    "modelProvider": "self-hosted",
+    "modelId": "EXAMPLE-local-model",
+    "leftEu": false
+  }
+}

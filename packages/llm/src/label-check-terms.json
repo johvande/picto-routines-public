@@ -1,0 +1,27 @@
+{
+  "$comment": "Draft term lists for the light label check (LLM-09, ADR-0019), written by Claude in S-12 and not reviewed. Keys are a language subtag (nl, fr, en, ...) or * for every language. Terms are whole words, lower case, NFC. A match only asks the parent to confirm; it never blocks or rewrites a label. Native reviewers own the real lists (open question S12).",
+  "status": "draft",
+  "blocked": {
+    "*": ["fuck", "fucking", "shit"],
+    "nl": [
+      "kut",
+      "klote",
+      "godverdomme",
+      "kanker",
+      "tering",
+      "lul",
+      "hoer",
+      "doodmaken",
+      "vermoorden"
+    ],
+    "fr": ["merde", "putain", "connard", "salope", "tuer"],
+    "de": ["scheisse", "scheiße", "arschloch", "töten"],
+    "en": ["damn", "bitch", "bastard", "kill", "idiot", "stupid"]
+  },
+  "clinical": {
+    "*": ["autisme", "autism", "autiste", "autistisch", "autistic", "adhd", "asperger", "tdah"],
+    "nl": ["diagnose", "stoornis", "ass"],
+    "fr": ["diagnostic"],
+    "en": ["diagnosis", "disorder"]
+  }
+}

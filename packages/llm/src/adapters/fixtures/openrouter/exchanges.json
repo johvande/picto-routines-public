@@ -1,0 +1,107 @@
+{
+  "_fixture": {
+    "synthetic": true,
+    "recorded": false,
+    "apiVersion": "OpenRouter API v1 (POST /api/v1/chat/completions, OpenAI-compatible tools)",
+    "note": "Hand-written from the public API shape, NOT recorded from the live API (no keys, no network in S-13). Re-record against the real API before this adapter is enabled (open question S13-1)."
+  },
+  "request": {
+    "headers": { "authorization": "Bearer {{API_KEY}}" },
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "body": {
+      "model": "placeholder-vendor/placeholder-model",
+      "messages": [
+        { "role": "system", "content": "Split the routine into steps." },
+        { "role": "user", "content": "opstaan, plassen" }
+      ],
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 512,
+      "provider": { "data_collection": "deny", "require_parameters": true },
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "parse_steps",
+            "description": "Return the structured result.",
+            "parameters": {
+              "type": "object",
+              "properties": { "steps": { "type": "array", "items": { "type": "string" } } },
+              "required": ["steps"]
+            }
+          }
+        }
+      ],
+      "tool_choice": { "type": "function", "function": { "name": "parse_steps" } }
+    }
+  },
+  "toolCall": {
+    "status": 200,
+    "body": {
+      "id": "gen-synthetic-1",
+      "provider": "PlaceholderUpstream",
+      "model": "placeholder-vendor/placeholder-model",
+      "object": "chat.completion",
+      "created": 1793433600,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "native_finish_reason": "tool_calls",
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_synthetic_1",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "parse_steps",
+                  "arguments": "{\"steps\":[\"opstaan\",\"plassen\"]}"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "usage": { "prompt_tokens": 61, "completion_tokens": 12, "total_tokens": 73 }
+    }
+  },
+  "refusal": {
+    "status": 200,
+    "body": {
+      "id": "gen-synthetic-2",
+      "model": "placeholder-vendor/placeholder-model",
+      "object": "chat.completion",
+      "created": 1793433600,
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "message": { "role": "assistant", "content": "ECHO opstaan, plassen: sorry, no." }
+        }
+      ],
+      "usage": { "prompt_tokens": 61, "completion_tokens": 8, "total_tokens": 69 }
+    }
+  },
+  "rateLimit": {
+    "status": 429,
+    "body": { "error": { "code": 429, "message": "Rate limit exceeded. ECHO opstaan" } }
+  },
+  "serverError": {
+    "status": 502,
+    "body": { "error": { "code": 502, "message": "Upstream provider error. ECHO opstaan" } }
+  },
+  "errorInBody": {
+    "status": 200,
+    "body": {
+      "id": "gen-synthetic-4",
+      "error": { "code": 502, "message": "Upstream error mid-request. ECHO opstaan" }
+    }
+  },
+  "malformed": {
+    "status": 200,
+    "body": "{\"id\":\"gen-synthetic-3\",\"choices\":[{\"message\":{\"content\":\"ECHO opstaan"
+  }
+}

@@ -1,0 +1,52 @@
+# Secret scan over the full git history of every branch and every pull request head (#140).
+# Uses the pinned, MIT-licensed gitleaks binary, checked against its release checksum, so no
+# licence key or third-party action is needed. Adapted from the workflow in #111.
+name: gitleaks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A push scan covers only its own before..sha range, so it must never be cancelled or replaced
+# while pending (Bugbot on #111 and #154). Pull requests share one group per ref and cancel older
+# runs; every other run gets its own group keyed on the commit and run ID.
+concurrency:
+  group: gitleaks-${{ github.event_name == 'pull_request' && github.ref || format('{0}-{1}', github.sha, github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GITLEAKS_VERSION: '8.30.1'
+  # SHA-256 of gitleaks_8.30.1_linux_x64.tar.gz from the GitHub release checksums file.
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      # fetch-depth 0 brings every branch; the next step adds every pull request head,
+      # because those become readable too once the repository is public.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch pull request heads
+        run: git fetch --no-tags --quiet origin '+refs/pull/*/head:refs/prheads/*'
+
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          curl -sSLf -o /tmp/gitleaks.tgz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  /tmp/gitleaks.tgz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          sudo mv /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Scan full history of all refs
+        run: gitleaks git . --config .gitleaks.toml --redact --verbose --log-opts="--all"

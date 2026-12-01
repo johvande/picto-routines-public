@@ -1,0 +1,98 @@
+{
+  "_fixture": {
+    "synthetic": true,
+    "recorded": false,
+    "apiVersion": "Gemini API v1beta (POST /v1beta/models/{model}:generateContent, function calling with parametersJsonSchema)",
+    "note": "Hand-written from the public API shape, NOT recorded from the live API (no keys, no network in S-13). Re-record against the real API before this adapter is enabled (open question S13-1)."
+  },
+  "request": {
+    "headers": { "x-goog-api-key": "{{API_KEY}}" },
+    "url": "https://generativelanguage.googleapis.com/v1beta/models/placeholder-model:generateContent",
+    "model": "placeholder-model",
+    "body": {
+      "systemInstruction": { "parts": [{ "text": "Split the routine into steps." }] },
+      "contents": [{ "role": "user", "parts": [{ "text": "opstaan, plassen" }] }],
+      "generationConfig": { "temperature": 0, "seed": 42, "maxOutputTokens": 512 },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "name": "parse_steps",
+              "description": "Return the structured result.",
+              "parametersJsonSchema": {
+                "type": "object",
+                "properties": { "steps": { "type": "array", "items": { "type": "string" } } },
+                "required": ["steps"]
+              }
+            }
+          ]
+        }
+      ],
+      "toolConfig": {
+        "functionCallingConfig": { "mode": "ANY", "allowedFunctionNames": ["parse_steps"] }
+      }
+    }
+  },
+  "toolCall": {
+    "status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "parse_steps",
+                  "args": { "steps": ["opstaan", "plassen"] }
+                }
+              }
+            ]
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 61,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 73
+      },
+      "modelVersion": "placeholder-model-001",
+      "responseId": "synthetic-1"
+    }
+  },
+  "refusal": {
+    "status": 200,
+    "body": {
+      "promptFeedback": { "blockReason": "OTHER" },
+      "usageMetadata": { "promptTokenCount": 61, "totalTokenCount": 61 },
+      "modelVersion": "placeholder-model-001",
+      "responseId": "synthetic-2"
+    }
+  },
+  "rateLimit": {
+    "status": 429,
+    "body": {
+      "error": {
+        "code": 429,
+        "message": "Resource has been exhausted. ECHO opstaan",
+        "status": "RESOURCE_EXHAUSTED"
+      }
+    }
+  },
+  "serverError": {
+    "status": 503,
+    "body": {
+      "error": {
+        "code": 503,
+        "message": "The model is overloaded. ECHO opstaan",
+        "status": "UNAVAILABLE"
+      }
+    }
+  },
+  "malformed": {
+    "status": 200,
+    "body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"ECHO opstaan"
+  }
+}

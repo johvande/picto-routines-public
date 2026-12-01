@@ -1,0 +1,16 @@
+# Allowlist for known false positives. extend.useDefault keeps the built-in rules.
+# These files hold fake test keys or an internal compose hostname:port, not live credentials (#140).
+title = "picto-routines"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures and nginx proxy_pass to the internal api service"
+paths = [
+  '''(^|/)apps/api/src/modules/accounts/data-rights\.test\.ts$''',
+  '''(^|/)apps/api/src/modules/accounts/photo-urls\.test\.ts$''',
+  '''(^|/)apps/api/src/modules/accounts/auth\.test\.ts$''',
+  '''(^|/)apps/api/src/modules/llm/load-providers\.test\.ts$''',
+  '''(^|/)infra/docker/web-entrypoint\.sh$''',
+]

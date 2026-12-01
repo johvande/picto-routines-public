@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0.0",
+  "baseRoutineId": "0b6f2a7e-3c1d-4f8a-9b2e-5d4c3a2b1f01",
+  "ops": [
+    {
+      "op": "remove"
+    }
+  ]
+}

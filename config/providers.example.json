@@ -1,0 +1,52 @@
+{
+  "$comment": "LLM providers (LLM-02, docs/llm-harness-spec.md section 4). No secrets: each hosted fallback names the environment variable that holds its API key (authEnv); the key itself never appears in any file. Self-hosted is always tried first, then fallbacks in this order. A locale is enabled on a provider only when it has a model entry. Non-eu providers are used only for users who opted in (PRV-04). Every hosted fallback stays disabled; enabling one in staging or production needs a complete processor register row (pnpm providers:gate). Model IDs and quota values are dev placeholders (S03-3, S11-1, S13-4).",
+  "seed": 42,
+  "quota": {
+    "llm": { "max": 200, "windowMs": 86400000 }
+  },
+  "selfHosted": {
+    "enabled": true,
+    "region": "eu",
+    "baseUrl": "http://127.0.0.1:51434/v1",
+    "timeoutMs": 30000,
+    "thinking": false,
+    "models": { "nl-BE": "dev-llm-placeholder" }
+  },
+  "fallbacks": [
+    {
+      "id": "openrouter",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_OPENROUTER_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "openai",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_OPENAI_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "gemini",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_GEMINI_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "anthropic",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_ANTHROPIC_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "mistral",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_MISTRAL_API_KEY",
+      "models": {}
+    }
+  ]
+}

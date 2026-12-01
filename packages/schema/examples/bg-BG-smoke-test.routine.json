@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "3e9c5d0b-6f4a-4c1d-8e5b-8a7f6d5e4c04",
+  "childId": "0d4f2b5a-7e6c-4b9d-9a4f-5c6b7d8e9f04",
+  "workspaceId": null,
+  "title": "Вечер (тест на писмеността)",
+  "locale": "bg-BG",
+  "partOfDay": "evening",
+  "steps": [
+    {
+      "id": "s1",
+      "conceptId": "meal.dinner",
+      "label": "Вечеря",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-avondeten"
+      },
+      "match": {
+        "method": "hybrid-retrieval",
+        "confidence": 0.86
+      },
+      "time": "18:30"
+    },
+    {
+      "id": "s2",
+      "conceptId": "hygiene.bath",
+      "label": "Баня",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-bad"
+      },
+      "match": {
+        "method": "hybrid-retrieval",
+        "confidence": 0.84
+      }
+    },
+    {
+      "id": "s3",
+      "conceptId": "hygiene.brush-teeth",
+      "label": "Миене на зъбите",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-tanden-poetsen"
+      },
+      "match": {
+        "method": "child-memory",
+        "confidence": 1
+      }
+    },
+    {
+      "id": "s4",
+      "conceptId": "sleep.go-to-bed",
+      "label": "Сън",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-slapen"
+      },
+      "match": {
+        "method": "hybrid-retrieval",
+        "confidence": 0.9
+      },
+      "time": "20:00"
+    }
+  ],
+  "layout": {
+    "template": "horizontal-row",
+    "templateVersion": "1.0.0",
+    "paper": {
+      "size": "A4",
+      "orientation": "landscape"
+    },
+    "options": {
+      "doneBox": true,
+      "cutLines": false
+    }
+  },
+  "provenance": {
+    "inputMode": "manual",
+    "leftEu": false
+  }
+}

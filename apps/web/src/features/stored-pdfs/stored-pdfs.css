@@ -1,0 +1,27 @@
+/* Stored PDFs of one child on the server (issue #68). Logical properties only (I18N-04);
+   touch targets of at least 48px like the rest of the app (A11Y-01). */
+
+.stored-pdfs-page {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.stored-pdfs {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.stored-pdfs li {
+  border-block-end: 1px solid #ccc;
+  padding-block: 0.5rem;
+}
+
+.stored-pdfs a,
+.stored-pdfs button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3rem;
+  min-inline-size: 3rem;
+  margin-inline-end: 0.5rem;
+}

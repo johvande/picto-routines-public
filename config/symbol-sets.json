@@ -1,0 +1,21 @@
+{
+  "$comment": "Enabled symbol sets per deployment profile (PIC-07, ADR-0082 point 4: the active set is a configuration change). The API picks its profile from PICTO_ENV. Release profiles go through the licence gate (pnpm symbols:licence-check): it fails when an enabled set has commercialUseCleared false, is not imported, or when no set is enabled. The dev-only placeholder set is never enabled in a release profile (ADR-0082 point 2).",
+  "profiles": {
+    "development": {
+      "release": false,
+      "enabledSets": [{ "setId": "sclera", "setVersion": "nl-2026-11-02" }]
+    },
+    "test": {
+      "release": false,
+      "enabledSets": [{ "setId": "fixture", "setVersion": "1.2.0" }]
+    },
+    "staging": {
+      "release": true,
+      "enabledSets": []
+    },
+    "production": {
+      "release": true,
+      "enabledSets": []
+    }
+  }
+}

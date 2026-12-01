@@ -1,0 +1,143 @@
+{
+  "id": "0b6f2a7e-3c1d-4f8a-9b2e-5d4c3a2b1f01",
+  "childId": "7a1c9e2d-4b3f-4e6a-8d1c-2f3e4a5b6c01",
+  "workspaceId": null,
+  "title": "Ochtend",
+  "locale": "nl-BE",
+  "partOfDay": "morning",
+  "steps": [
+    {
+      "id": "s1",
+      "conceptId": "daily.get-up",
+      "label": "Opstaan",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-opstaan"
+      },
+      "match": {
+        "method": "child-memory",
+        "confidence": 1
+      },
+      "time": "07:00"
+    },
+    {
+      "id": "s2",
+      "conceptId": "hygiene.toilet",
+      "label": "Plassen",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-plassen"
+      },
+      "match": {
+        "method": "hybrid-retrieval",
+        "confidence": 0.93
+      }
+    },
+    {
+      "id": "s3",
+      "conceptId": "dressing.get-dressed",
+      "label": "Aankleden",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-aankleden"
+      },
+      "match": {
+        "method": "hybrid-retrieval",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "s4",
+      "conceptId": "meal.breakfast",
+      "label": "Ontbijt",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-ontbijt"
+      },
+      "match": {
+        "method": "child-memory",
+        "confidence": 1
+      },
+      "time": "07:20",
+      "locationCopy": true
+    },
+    {
+      "id": "s5",
+      "conceptId": "hygiene.brush-teeth",
+      "label": "Tanden poetsen",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-tanden-poetsen"
+      },
+      "match": {
+        "method": "child-memory",
+        "confidence": 1
+      },
+      "locationCopy": true
+    },
+    {
+      "id": "s6",
+      "conceptId": "dressing.coat-on",
+      "label": "Jas aan",
+      "symbol": {
+        "kind": "set",
+        "setId": "sclera",
+        "setVersion": "2026.10-import1",
+        "symbolId": "EXAMPLE-jas-aan"
+      },
+      "match": {
+        "method": "hybrid-retrieval",
+        "confidence": 0.88
+      }
+    },
+    {
+      "id": "s7",
+      "conceptId": "travel.cycle-to-school",
+      "label": "Fiets naar school",
+      "symbol": {
+        "kind": "photo",
+        "photoId": "c3d4e5f6-a7b8-4c9d-8e0f-1a2b3c4d5e01"
+      },
+      "match": {
+        "method": "parent-photo",
+        "confidence": 1
+      },
+      "time": "08:10"
+    }
+  ],
+  "layout": {
+    "template": "vertical-strip",
+    "templateVersion": "1.0.0",
+    "paper": {
+      "size": "A4",
+      "orientation": "portrait"
+    },
+    "direction": "ltr",
+    "options": {
+      "doneBox": true,
+      "cutLines": true,
+      "showTimes": true,
+      "colourMode": "colour"
+    }
+  },
+  "provenance": {
+    "inputMode": "voice",
+    "promptId": "parse-steps@0.1.0",
+    "modelProvider": "self-hosted",
+    "modelId": "EXAMPLE-local-model",
+    "retrievalIndexVersion": "idx-2026.10-1",
+    "leftEu": false
+  },
+  "createdAt": "2026-10-30T07:45:00+01:00",
+  "updatedAt": "2026-10-30T07:47:12+01:00"
+}

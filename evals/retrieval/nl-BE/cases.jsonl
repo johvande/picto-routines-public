@@ -1,0 +1,30 @@
+{"id":"ret-nl-001","label":"Tanden poetsen","expected":{"conceptIds":["hygiene.brush-teeth"]},"tags":["exact"]}
+{"id":"ret-nl-002","label":"Opstaan","expected":{"conceptIds":["daily.get-up"]},"tags":["exact"]}
+{"id":"ret-nl-003","label":"Ontbijt","expected":{"conceptIds":["meal.breakfast"]},"tags":["exact"]}
+{"id":"ret-nl-004","label":"Jas aan","expected":{"conceptIds":["dressing.coat-on"]},"tags":["exact"]}
+{"id":"ret-nl-005","label":"Fiets naar school","expected":{"conceptIds":["travel.cycle-to-school"]},"tags":["exact"]}
+{"id":"ret-nl-006","label":"plassen","expected":{"conceptIds":["hygiene.toilet"]},"tags":["synonym"]}
+{"id":"ret-nl-007","label":"tanden kuisen","expected":{"conceptIds":["hygiene.brush-teeth"]},"tags":["synonym","dialect"]}
+{"id":"ret-nl-008","label":"uit bed komen","expected":{"conceptIds":["daily.get-up"]},"tags":["synonym"]}
+{"id":"ret-nl-009","label":"kleren aandoen","expected":{"conceptIds":["dressing.get-dressed"]},"tags":["synonym"]}
+{"id":"ret-nl-010","label":"sokken aandoen","expected":{"conceptIds":["dressing.socks-on"]},"tags":["synonym"]}
+{"id":"ret-nl-011","label":"souper","expected":{"conceptIds":["meal.dinner"]},"tags":["synonym","dialect"]}
+{"id":"ret-nl-012","label":"televisie kijken","expected":{"conceptIds":["play.watch-tv"]},"tags":["synonym"]}
+{"id":"ret-nl-013","label":"naar bomma en bompa","expected":{"conceptIds":["social.visit-grandparents"]},"tags":["free-phrasing","dialect"]}
+{"id":"ret-nl-014","label":"tandjes poetsen","expected":{"conceptIds":["hygiene.brush-teeth"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-015","label":"handen wassen met zeep","expected":{"conceptIds":["hygiene.wash-hands"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-016","label":"naar de wc gaan","expected":{"conceptIds":["hygiene.toilet"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-017","label":"schoenen aantrekken","expected":{"conceptIds":["dressing.shoes-on"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-018","label":"jas aantrekken","expected":{"conceptIds":["dressing.coat-on"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-019","label":"pyjama aantrekken","expected":{"conceptIds":["dressing.pyjamas-on"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-020","label":"met de fiets naar school rijden","expected":{"conceptIds":["travel.cycle-to-school"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-021","label":"in bad","expected":{"conceptIds":["hygiene.bath"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-022","label":"haren borstelen","expected":{"conceptIds":["hygiene.brush-hair"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-023","label":"boekentas klaarmaken","expected":{"conceptIds":["school.pack-bag"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-024","label":"naar de zwemles","expected":{"conceptIds":["sport.swimming-lesson"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-025","label":"naar de chiro","expected":{"conceptIds":["social.youth-movement"]},"tags":["free-phrasing","dialect"]}
+{"id":"ret-nl-026","label":"boterhammetjes eten","expected":{"conceptIds":["meal.sandwiches"]},"tags":["free-phrasing","dialect"]}
+{"id":"ret-nl-027","label":"een middagdutje doen","expected":{"conceptIds":["sleep.nap"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-028","label":"boodschappen doen in de winkel","expected":{"conceptIds":["home.shopping","place.supermarket"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-029","label":"brooddoos klaarmaken","expected":{"conceptIds":["meal.pack-lunchbox"]},"tags":["free-phrasing"]}
+{"id":"ret-nl-030","label":"goûter eten","expected":{"conceptIds":["meal.snack"]},"tags":["code-switch"]}

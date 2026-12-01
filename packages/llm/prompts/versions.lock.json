@@ -1,0 +1,10 @@
+{
+  "$comment": "SHA-256 of every file of each released prompt version (hashPromptVersion in src/prompts.ts). prompts.test.ts fails when a version folder changes without a new version: add a new <semver> folder and a new line here instead of editing a released one (LLM-06, OPS-05). Never edit a hash to make a changed prompt pass.",
+  "versions": {
+    "edit-patch@1.0.0": "147a04a93c29634de80d196ba6cd81a6f4fe668c2383d02d16ba41a68855bd67",
+    "edit-patch@1.1.0": "2e4ae6c6b2ff9d5a4c55ae5f12ff76bce8521dc26a8dc7fed016d0a7db0f6905",
+    "localise-labels@1.0.0": "b6f4d833dd31d4c470a0a4b48c4ec49f5112dfd85222e4f4b56a8462acf6df9d",
+    "parse-steps@1.0.0": "72452ec6510fdd3a9ec06a36ad9f1e21790d88d42de4e9a8e9e92d5baf3529b5",
+    "parse-steps@1.1.0": "fba504d8100dec22f675c8fcbc85ceb741036dc3ea8e3569e035c87c5bb186bf"
+  }
+}

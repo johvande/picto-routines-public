@@ -1,0 +1,8 @@
+{
+  "$comment": "Retrieval settings (PIC-04, S-09). Status stays placeholder until the eval runs on the own set (QA-02, open question S09-3). confidenceThreshold 0.6 set by Johan on 28 Nov 2026 from a sweep on the test-profile set with bge-m3 (QA1-6): 17% of steps ask the parent (53% at 0.7), none resolves wrong, and none of the no-picto steps (evals/retrieval/<locale>/no-picto.jsonl) resolves. The hybrid weights are still Claude's values. Re-check both on Sclera (S06-7). Hybrid score = keywordWeight * keyword score + vectorWeight * max(0, cosine similarity). Under confidenceThreshold a step stays unresolved with exactly 3 candidates. candidatePool: candidates taken from each of keyword and vector search before re-ranking. embedding prefixes: text put before query and document texts for models that expect it (part of the index version). The embedding model ID is not here; it comes from PICTO_EMBEDDINGS_MODEL and no model is chosen yet (open question S09-1).",
+  "status": "placeholder",
+  "hybrid": { "keywordWeight": 0.6, "vectorWeight": 0.4 },
+  "confidenceThreshold": 0.6,
+  "candidatePool": 20,
+  "embedding": { "queryPrefix": "", "documentPrefix": "" }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "setId": "sclera",
+  "setVersion": "nl-2026-11-02",
+  "symbolId": "EXAMPLE-tanden-poetsen",
+  "asset": {
+    "path": "symbols/sclera/nl-2026-11-02/EXAMPLE-tanden-poetsen.png",
+    "format": "png",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "licence": {
+    "spdxOrName": "CC-BY-NC-2.0-BE",
+    "attribution": "Pictogrammen: Sclera vzw, www.sclera.be",
+    "sourceUrl": "https://www.sclera.be/nl/picto/copyright",
+    "commercialUseCleared": false,
+    "modificationAllowed": false
+  },
+  "conceptIds": ["hygiene.brush-teeth"],
+  "keywords": {
+    "nl": ["tanden poetsen", "tandenborstel"],
+    "fr": ["se brosser les dents"],
+    "el": ["βούρτσισμα δοντιών"]
+  },
+  "tags": { "category": "hygiene", "partOfDay": ["morning", "evening"], "colour": "bw" }
+}

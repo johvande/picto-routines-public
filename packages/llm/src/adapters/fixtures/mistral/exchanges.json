@@ -1,0 +1,109 @@
+{
+  "_fixture": {
+    "synthetic": true,
+    "recorded": false,
+    "apiVersion": "Mistral La Plateforme API v1 (POST /v1/chat/completions, function calling)",
+    "note": "Hand-written from the public API shape, NOT recorded from the live API (no keys, no network in S-13). Re-record against the real API before this adapter is enabled (open question S13-1)."
+  },
+  "request": {
+    "headers": { "authorization": "Bearer {{API_KEY}}" },
+    "url": "https://api.mistral.ai/v1/chat/completions",
+    "body": {
+      "model": "placeholder-model",
+      "messages": [
+        { "role": "system", "content": "Split the routine into steps." },
+        { "role": "user", "content": "opstaan, plassen" }
+      ],
+      "temperature": 0,
+      "random_seed": 42,
+      "max_tokens": 512,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "parse_steps",
+            "description": "Return the structured result.",
+            "parameters": {
+              "type": "object",
+              "properties": { "steps": { "type": "array", "items": { "type": "string" } } },
+              "required": ["steps"]
+            }
+          }
+        }
+      ],
+      "tool_choice": { "type": "function", "function": { "name": "parse_steps" } }
+    }
+  },
+  "toolCall": {
+    "status": 200,
+    "body": {
+      "id": "cmpl-synthetic-1",
+      "object": "chat.completion",
+      "created": 1793433600,
+      "model": "placeholder-model",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "synth0001",
+                "type": "function",
+                "function": {
+                  "name": "parse_steps",
+                  "arguments": "{\"steps\":[\"opstaan\",\"plassen\"]}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": { "prompt_tokens": 61, "completion_tokens": 12, "total_tokens": 73 }
+    }
+  },
+  "refusal": {
+    "status": 200,
+    "body": {
+      "id": "cmpl-synthetic-2",
+      "object": "chat.completion",
+      "created": 1793433600,
+      "model": "placeholder-model",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "ECHO opstaan, plassen: no.",
+            "tool_calls": null
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": { "prompt_tokens": 61, "completion_tokens": 6, "total_tokens": 67 }
+    }
+  },
+  "rateLimit": {
+    "status": 429,
+    "body": {
+      "object": "error",
+      "message": "Requests rate limit exceeded. ECHO opstaan",
+      "type": "rate_limited",
+      "code": "1300"
+    }
+  },
+  "serverError": {
+    "status": 503,
+    "body": {
+      "object": "error",
+      "message": "Service unavailable. ECHO opstaan",
+      "type": "service_unavailable"
+    }
+  },
+  "malformed": {
+    "status": 200,
+    "body": "{\"id\":\"cmpl-synthetic-3\",\"choices\":[{\"message\":{\"content\":\"ECHO opstaan"
+  }
+}

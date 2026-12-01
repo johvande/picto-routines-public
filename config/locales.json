@@ -1,0 +1,245 @@
+{
+  "$comment": "Locale registry (I18N-01, I18N-03). status: disabled | internal | beta | enabled | smoke-test-only. A locale moves to beta or enabled only when its evals pass (docs/evals.md). text and voice flip separately: voice also needs the STT eval (QA-03).",
+  "locales": [
+    {
+      "language": "cs",
+      "defaultLocale": "cs-CZ",
+      "name": "Czech",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "da",
+      "defaultLocale": "da-DK",
+      "name": "Danish",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "de",
+      "defaultLocale": "de-BE",
+      "name": "German",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "en",
+      "defaultLocale": "en-IE",
+      "name": "English",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "es",
+      "defaultLocale": "es-ES",
+      "name": "Spanish",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "et",
+      "defaultLocale": "et-EE",
+      "name": "Estonian",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "fi",
+      "defaultLocale": "fi-FI",
+      "name": "Finnish",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "fr",
+      "defaultLocale": "fr-BE",
+      "name": "French",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "ga",
+      "defaultLocale": "ga-IE",
+      "name": "Irish",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "hr",
+      "defaultLocale": "hr-HR",
+      "name": "Croatian",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "hu",
+      "defaultLocale": "hu-HU",
+      "name": "Hungarian",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "it",
+      "defaultLocale": "it-IT",
+      "name": "Italian",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "lt",
+      "defaultLocale": "lt-LT",
+      "name": "Lithuanian",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "lv",
+      "defaultLocale": "lv-LV",
+      "name": "Latvian",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "mt",
+      "defaultLocale": "mt-MT",
+      "name": "Maltese",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "nl",
+      "defaultLocale": "nl-BE",
+      "name": "Dutch",
+      "script": "Latn",
+      "status": "internal",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "pl",
+      "defaultLocale": "pl-PL",
+      "name": "Polish",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "pt",
+      "defaultLocale": "pt-PT",
+      "name": "Portuguese",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "ro",
+      "defaultLocale": "ro-RO",
+      "name": "Romanian",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "sk",
+      "defaultLocale": "sk-SK",
+      "name": "Slovak",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "sl",
+      "defaultLocale": "sl-SI",
+      "name": "Slovenian",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "sv",
+      "defaultLocale": "sv-SE",
+      "name": "Swedish",
+      "script": "Latn",
+      "status": "disabled",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "el",
+      "defaultLocale": "el-GR",
+      "name": "Greek",
+      "script": "Grek",
+      "status": "smoke-test-only",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    },
+    {
+      "language": "bg",
+      "defaultLocale": "bg-BG",
+      "name": "Bulgarian",
+      "script": "Cyrl",
+      "status": "smoke-test-only",
+      "text": false,
+      "voice": false,
+      "uiReviewed": false
+    }
+  ]
+}

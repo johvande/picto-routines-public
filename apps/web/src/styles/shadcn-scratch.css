@@ -1,0 +1,4 @@
+/* Scratch file for the shadcn/ui CLI (components.json "tailwind.css"); nothing imports it.
+   `shadcn add` writes its `:root` oklch colours and `@layer base` rules here instead of into
+   tokens.css, where they would replace our tokens or land above the utilities layer.
+   Copy nothing from here into tokens.css; empty it after a `shadcn add`. */

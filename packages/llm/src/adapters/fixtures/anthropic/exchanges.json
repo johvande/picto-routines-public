@@ -1,0 +1,108 @@
+{
+  "_fixture": {
+    "synthetic": true,
+    "recorded": false,
+    "apiVersion": "Anthropic Messages API (POST /v1/messages, anthropic-version 2023-06-01, tool use)",
+    "note": "Hand-written from the public API shape, NOT recorded from the live API (no keys, no network in S-13). Re-record against the real API before this adapter is enabled (open question S13-1)."
+  },
+  "request": {
+    "headers": { "x-api-key": "{{API_KEY}}", "anthropic-version": "2023-06-01" },
+    "url": "https://api.anthropic.com/v1/messages",
+    "body": {
+      "model": "placeholder-model",
+      "system": "Split the routine into steps.",
+      "messages": [{ "role": "user", "content": "opstaan, plassen" }],
+      "temperature": 0,
+      "max_tokens": 512,
+      "tools": [
+        {
+          "name": "parse_steps",
+          "description": "Return the structured result.",
+          "input_schema": {
+            "type": "object",
+            "properties": { "steps": { "type": "array", "items": { "type": "string" } } },
+            "required": ["steps"]
+          }
+        }
+      ],
+      "tool_choice": { "type": "tool", "name": "parse_steps" }
+    }
+  },
+  "toolCall": {
+    "status": 200,
+    "body": {
+      "id": "msg_synthetic_1",
+      "type": "message",
+      "role": "assistant",
+      "model": "placeholder-model",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_synthetic_1",
+          "name": "parse_steps",
+          "input": { "steps": ["opstaan", "plassen"] }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": { "input_tokens": 61, "output_tokens": 12 }
+    }
+  },
+  "cachedToolCall": {
+    "status": 200,
+    "body": {
+      "id": "msg_synthetic_4",
+      "type": "message",
+      "role": "assistant",
+      "model": "placeholder-model",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_synthetic_4",
+          "name": "parse_steps",
+          "input": { "steps": ["opstaan", "plassen"] }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2811,
+        "cache_creation": { "ephemeral_5m_input_tokens": 0, "ephemeral_1h_input_tokens": 0 },
+        "output_tokens": 12
+      }
+    }
+  },
+  "refusal": {
+    "status": 200,
+    "body": {
+      "id": "msg_synthetic_2",
+      "type": "message",
+      "role": "assistant",
+      "model": "placeholder-model",
+      "content": [{ "type": "text", "text": "ECHO opstaan, plassen: I can't help with that." }],
+      "stop_reason": "refusal",
+      "stop_sequence": null,
+      "usage": { "input_tokens": 61, "output_tokens": 9 }
+    }
+  },
+  "rateLimit": {
+    "status": 429,
+    "body": {
+      "type": "error",
+      "error": { "type": "rate_limit_error", "message": "Rate limited. ECHO opstaan" }
+    }
+  },
+  "serverError": {
+    "status": 529,
+    "body": {
+      "type": "error",
+      "error": { "type": "overloaded_error", "message": "Overloaded. ECHO opstaan" }
+    }
+  },
+  "malformed": {
+    "status": 200,
+    "body": "{\"id\":\"msg_synthetic_3\",\"content\":[{\"type\":\"text\",\"text\":\"ECHO opstaan"
+  }
+}

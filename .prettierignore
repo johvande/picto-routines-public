@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.turbo/
+pnpm-lock.yaml
+packages/renderer/spike/out/
+
+# Starter pack files are kept as delivered; S-01 does not reformat them.
+*.md
+docs/
+packages/schema/*.schema.json
+packages/schema/examples/
+packages/schema/invalid/
+config/locales.json
+evals/thresholds.json

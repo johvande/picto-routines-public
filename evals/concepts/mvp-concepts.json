@@ -1,0 +1,2499 @@
+{
+  "$comment": "MVP concept list (PIC-03, S-05). Concept IDs are stable and never reused; to retire one, set deprecated and replacedBy. nl-BE labels are the source; en labels are the canonical English phrases for LLM stage 1 (LLM-06). Labels are drafts awaiting native review (reviewStatus).",
+  "version": "1.1.0",
+  "reviewStatus": "draft",
+  "concepts": [
+    {
+      "id": "daily.get-up",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Opstaan",
+          "synonyms": ["uit bed komen"]
+        },
+        "en": {
+          "label": "Get up",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "daily.wake-up",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Wakker worden",
+          "synonyms": ["ontwaken"]
+        },
+        "en": {
+          "label": "Wake up",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "daily.make-bed",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Bed opmaken",
+          "synonyms": ["bed rechtleggen"]
+        },
+        "en": {
+          "label": "Make the bed",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "daily.open-curtains",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Gordijnen open",
+          "synonyms": ["gordijnen opendoen", "rolluik omhoog"]
+        },
+        "en": {
+          "label": "Open the curtains",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "daily.close-curtains",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Gordijnen dicht",
+          "synonyms": ["gordijnen toedoen", "rolluik omlaag"]
+        },
+        "en": {
+          "label": "Close the curtains",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "daily.look-at-schedule",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Planning bekijken",
+          "synonyms": ["dagplanning kijken", "schema bekijken"]
+        },
+        "en": {
+          "label": "Look at the schedule",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "daily.wait",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Wachten",
+          "synonyms": ["even wachten"]
+        },
+        "en": {
+          "label": "Wait",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "daily.rest",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Rusten",
+          "synonyms": ["uitrusten"]
+        },
+        "en": {
+          "label": "Rest",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "daily.tidy-up",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Opruimen",
+          "synonyms": ["speelgoed opruimen", "opbergen"]
+        },
+        "en": {
+          "label": "Tidy up",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "daily.quiet-time",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Rustmoment",
+          "synonyms": ["stil moment"]
+        },
+        "en": {
+          "label": "Quiet time",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sleep.go-to-bed",
+      "partOfDay": ["evening", "night"],
+      "labels": {
+        "nl-BE": {
+          "label": "Naar bed gaan",
+          "synonyms": ["slapengaan", "in bed kruipen"]
+        },
+        "en": {
+          "label": "Go to bed",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sleep.sleep",
+      "partOfDay": ["night"],
+      "labels": {
+        "nl-BE": {
+          "label": "Slapen",
+          "synonyms": ["gaan slapen"]
+        },
+        "en": {
+          "label": "Sleep",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sleep.nap",
+      "partOfDay": ["midday", "afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Middagdutje",
+          "synonyms": ["dutje doen", "middagslaapje"]
+        },
+        "en": {
+          "label": "Nap",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sleep.bedtime-story",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Verhaaltje voor het slapengaan",
+          "synonyms": ["voorlezen", "slaapverhaaltje"]
+        },
+        "en": {
+          "label": "Bedtime story",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sleep.lights-out",
+      "partOfDay": ["night"],
+      "labels": {
+        "nl-BE": {
+          "label": "Licht uit",
+          "synonyms": ["lamp uit"]
+        },
+        "en": {
+          "label": "Lights out",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sleep.cuddly-toy",
+      "partOfDay": ["evening", "night"],
+      "labels": {
+        "nl-BE": {
+          "label": "Knuffel",
+          "synonyms": ["knuffel pakken"]
+        },
+        "en": {
+          "label": "Cuddly toy",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sleep.good-night",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Slaapwel zeggen",
+          "synonyms": ["goedenacht zeggen", "nachtzoen"]
+        },
+        "en": {
+          "label": "Say good night",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.toilet",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Naar het toilet",
+          "synonyms": ["plassen", "naar de wc", "wc", "grote boodschap"]
+        },
+        "en": {
+          "label": "Go to the toilet",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.flush-toilet",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Doortrekken",
+          "synonyms": ["wc doortrekken"]
+        },
+        "en": {
+          "label": "Flush the toilet",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.wash-hands",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Handen wassen",
+          "synonyms": ["handjes wassen"]
+        },
+        "en": {
+          "label": "Wash hands",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.dry-hands",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Handen afdrogen",
+          "synonyms": ["handen drogen"]
+        },
+        "en": {
+          "label": "Dry hands",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.wash-face",
+      "partOfDay": ["morning", "evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Gezicht wassen",
+          "synonyms": ["wassen met washandje"]
+        },
+        "en": {
+          "label": "Wash face",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.brush-teeth",
+      "partOfDay": ["morning", "evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Tanden poetsen",
+          "synonyms": ["tandenpoetsen", "tanden kuisen"]
+        },
+        "en": {
+          "label": "Brush teeth",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.shower",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Douchen",
+          "synonyms": ["onder de douche", "een douche nemen"]
+        },
+        "en": {
+          "label": "Shower",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.bath",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "In bad gaan",
+          "synonyms": ["badje", "bad nemen"]
+        },
+        "en": {
+          "label": "Take a bath",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.wash-hair",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Haren wassen",
+          "synonyms": ["haar wassen", "shampoo"]
+        },
+        "en": {
+          "label": "Wash hair",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.brush-hair",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Haren kammen",
+          "synonyms": ["haar borstelen", "kammen"]
+        },
+        "en": {
+          "label": "Brush hair",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.dry-off",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Afdrogen",
+          "synonyms": ["droogmaken met handdoek"]
+        },
+        "en": {
+          "label": "Dry off",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.cut-nails",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Nagels knippen",
+          "synonyms": ["nagels kort maken"]
+        },
+        "en": {
+          "label": "Cut nails",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.blow-nose",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Neus snuiten",
+          "synonyms": ["neus snuiten met zakdoek"]
+        },
+        "en": {
+          "label": "Blow nose",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.sunscreen",
+      "partOfDay": ["morning", "midday"],
+      "labels": {
+        "nl-BE": {
+          "label": "Zonnecrème smeren",
+          "synonyms": ["insmeren", "zonnecrème"]
+        },
+        "en": {
+          "label": "Put on sunscreen",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "hygiene.change-diaper",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Pamper verversen",
+          "synonyms": ["luier verversen", "pamper wisselen"]
+        },
+        "en": {
+          "label": "Change diaper",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.get-dressed",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Aankleden",
+          "synonyms": ["kleren aandoen", "zich aankleden"]
+        },
+        "en": {
+          "label": "Get dressed",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.undress",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Uitkleden",
+          "synonyms": ["kleren uitdoen"]
+        },
+        "en": {
+          "label": "Get undressed",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.underwear-on",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Ondergoed aandoen",
+          "synonyms": ["onderbroek aandoen"]
+        },
+        "en": {
+          "label": "Put on underwear",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.socks-on",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Kousen aandoen",
+          "synonyms": ["sokken aandoen"]
+        },
+        "en": {
+          "label": "Put on socks",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.trousers-on",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Broek aandoen",
+          "synonyms": ["lange broek aandoen"]
+        },
+        "en": {
+          "label": "Put on trousers",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.shirt-on",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "T-shirt aandoen",
+          "synonyms": ["hemd aandoen", "shirt aandoen"]
+        },
+        "en": {
+          "label": "Put on a shirt",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.sweater-on",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Trui aandoen",
+          "synonyms": ["pull aandoen"]
+        },
+        "en": {
+          "label": "Put on a sweater",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.shoes-on",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Schoenen aandoen",
+          "synonyms": ["schoenen aan"]
+        },
+        "en": {
+          "label": "Put on shoes",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.shoes-off",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Schoenen uitdoen",
+          "synonyms": ["schoenen uit"]
+        },
+        "en": {
+          "label": "Take off shoes",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.coat-on",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Jas aan",
+          "synonyms": ["jas aandoen", "vest aandoen"]
+        },
+        "en": {
+          "label": "Put on coat",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.coat-off",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Jas uit",
+          "synonyms": ["jas uitdoen", "jas ophangen"]
+        },
+        "en": {
+          "label": "Take off coat",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.hat-on",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Muts opzetten",
+          "synonyms": ["muts aan"]
+        },
+        "en": {
+          "label": "Put on a hat",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.scarf-on",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Sjaal aandoen",
+          "synonyms": ["sjaal om"]
+        },
+        "en": {
+          "label": "Put on a scarf",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.gloves-on",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Handschoenen aandoen",
+          "synonyms": ["wanten aandoen"]
+        },
+        "en": {
+          "label": "Put on gloves",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.raincoat-on",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Regenjas aandoen",
+          "synonyms": ["regenjas aan"]
+        },
+        "en": {
+          "label": "Put on a raincoat",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.boots-on",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Laarzen aandoen",
+          "synonyms": ["regenlaarzen aan"]
+        },
+        "en": {
+          "label": "Put on boots",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.pyjamas-on",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Pyjama aandoen",
+          "synonyms": ["pyjama aan"]
+        },
+        "en": {
+          "label": "Put on pyjamas",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "dressing.glasses-on",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Bril opzetten",
+          "synonyms": ["bril aan"]
+        },
+        "en": {
+          "label": "Put on glasses",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.breakfast",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Ontbijt",
+          "synonyms": ["ontbijten"]
+        },
+        "en": {
+          "label": "Breakfast",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.lunch",
+      "partOfDay": ["midday"],
+      "labels": {
+        "nl-BE": {
+          "label": "Middageten",
+          "synonyms": ["lunch", "middagmaal"]
+        },
+        "en": {
+          "label": "Lunch",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.dinner",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Avondeten",
+          "synonyms": ["avondmaal", "souper"]
+        },
+        "en": {
+          "label": "Dinner",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.snack",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Vieruurtje",
+          "synonyms": ["tussendoortje", "koek eten", "goûter"]
+        },
+        "en": {
+          "label": "Snack",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.eat",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Eten",
+          "synonyms": ["aan tafel eten"]
+        },
+        "en": {
+          "label": "Eat",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.drink",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Drinken",
+          "synonyms": ["iets drinken"]
+        },
+        "en": {
+          "label": "Drink",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.drink-water",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Water drinken",
+          "synonyms": ["glas water"]
+        },
+        "en": {
+          "label": "Drink water",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.fruit",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Fruit eten",
+          "synonyms": ["stuk fruit"]
+        },
+        "en": {
+          "label": "Eat fruit",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.sandwiches",
+      "partOfDay": ["morning", "midday"],
+      "labels": {
+        "nl-BE": {
+          "label": "Boterhammen",
+          "synonyms": ["boterham eten"]
+        },
+        "en": {
+          "label": "Sandwiches",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.soup",
+      "partOfDay": ["midday", "evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Soep",
+          "synonyms": ["soep eten"]
+        },
+        "en": {
+          "label": "Soup",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.dessert",
+      "partOfDay": ["midday", "evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Dessert",
+          "synonyms": ["nagerecht", "toetje"]
+        },
+        "en": {
+          "label": "Dessert",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.set-table",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Tafel dekken",
+          "synonyms": ["tafel zetten"]
+        },
+        "en": {
+          "label": "Set the table",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.clear-table",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Tafel afruimen",
+          "synonyms": ["tafel opruimen"]
+        },
+        "en": {
+          "label": "Clear the table",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "meal.pack-lunchbox",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Brooddoos maken",
+          "synonyms": ["boterhammendoos klaarmaken", "lunchbox"]
+        },
+        "en": {
+          "label": "Pack the lunchbox",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.school-day",
+      "partOfDay": ["morning", "afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "School",
+          "synonyms": ["naar de klas", "schooldag"]
+        },
+        "en": {
+          "label": "School",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.classroom",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "In de klas",
+          "synonyms": ["klaslokaal"]
+        },
+        "en": {
+          "label": "Classroom",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.playtime",
+      "partOfDay": ["morning", "afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Speeltijd",
+          "synonyms": ["speelplaats", "pauze op school"]
+        },
+        "en": {
+          "label": "Break time",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.homework",
+      "partOfDay": ["afternoon", "evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Huiswerk maken",
+          "synonyms": ["huiswerk", "taak maken"]
+        },
+        "en": {
+          "label": "Homework",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.reading",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Lezen",
+          "synonyms": ["lezen in de klas"]
+        },
+        "en": {
+          "label": "Reading",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.writing",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Schrijven",
+          "synonyms": ["schrijven in schrift"]
+        },
+        "en": {
+          "label": "Writing",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.maths",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Rekenen",
+          "synonyms": ["wiskunde", "sommen maken"]
+        },
+        "en": {
+          "label": "Maths",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.pack-bag",
+      "partOfDay": ["morning", "evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Boekentas maken",
+          "synonyms": ["boekentas inpakken", "schooltas maken"]
+        },
+        "en": {
+          "label": "Pack the school bag",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.unpack-bag",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Boekentas uitpakken",
+          "synonyms": ["schooltas leegmaken"]
+        },
+        "en": {
+          "label": "Unpack the school bag",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.teacher",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Juf of meester",
+          "synonyms": ["juf", "meester", "leerkracht"]
+        },
+        "en": {
+          "label": "Teacher",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.after-school-care",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Naschoolse opvang",
+          "synonyms": ["opvang", "avondopvang"]
+        },
+        "en": {
+          "label": "After-school care",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.end-of-school",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "School gedaan",
+          "synonyms": ["school uit", "einde van de schooldag"]
+        },
+        "en": {
+          "label": "School ends",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.circle-time",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Kring",
+          "synonyms": ["in de kring zitten", "onthaal"]
+        },
+        "en": {
+          "label": "Circle time",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.music-class",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Muziekles",
+          "synonyms": ["muziek op school"]
+        },
+        "en": {
+          "label": "Music class",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "school.gym-class",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Turnles",
+          "synonyms": ["turnen op school", "gym"]
+        },
+        "en": {
+          "label": "PE class",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.walk",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Wandelen",
+          "synonyms": ["te voet", "stappen"]
+        },
+        "en": {
+          "label": "Walk",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.walk-to-school",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Te voet naar school",
+          "synonyms": ["wandelen naar school"]
+        },
+        "en": {
+          "label": "Walk to school",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.cycle",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Fietsen",
+          "synonyms": ["met de fiets"]
+        },
+        "en": {
+          "label": "Cycle",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.cycle-to-school",
+      "partOfDay": ["morning"],
+      "labels": {
+        "nl-BE": {
+          "label": "Fiets naar school",
+          "synonyms": ["met de fiets naar school", "fietsen naar school"]
+        },
+        "en": {
+          "label": "Cycle to school",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.car",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Met de auto",
+          "synonyms": ["auto", "met de wagen"]
+        },
+        "en": {
+          "label": "By car",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.bus",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Met de bus",
+          "synonyms": ["bus nemen"]
+        },
+        "en": {
+          "label": "By bus",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.school-bus",
+      "partOfDay": ["morning", "afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Schoolbus",
+          "synonyms": ["met de schoolbus"]
+        },
+        "en": {
+          "label": "School bus",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.tram",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Met de tram",
+          "synonyms": ["tram nemen"]
+        },
+        "en": {
+          "label": "By tram",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.train",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Met de trein",
+          "synonyms": ["trein nemen"]
+        },
+        "en": {
+          "label": "By train",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.metro",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Met de metro",
+          "synonyms": ["metro nemen"]
+        },
+        "en": {
+          "label": "By metro",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.seatbelt-on",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Gordel aandoen",
+          "synonyms": ["veiligheidsgordel vastmaken"]
+        },
+        "en": {
+          "label": "Fasten seatbelt",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.helmet-on",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Fietshelm opzetten",
+          "synonyms": ["helm op"]
+        },
+        "en": {
+          "label": "Put on bike helmet",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.cross-street",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Straat oversteken",
+          "synonyms": ["oversteken", "zebrapad"]
+        },
+        "en": {
+          "label": "Cross the street",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.go-home",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Naar huis gaan",
+          "synonyms": ["naar huis"]
+        },
+        "en": {
+          "label": "Go home",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "travel.picked-up",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Opgehaald worden",
+          "synonyms": ["ophalen"]
+        },
+        "en": {
+          "label": "Get picked up",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.free-play",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Vrij spelen",
+          "synonyms": ["spelen"]
+        },
+        "en": {
+          "label": "Free play",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.play-outside",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Buiten spelen",
+          "synonyms": ["buitenspelen"]
+        },
+        "en": {
+          "label": "Play outside",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.play-inside",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Binnen spelen",
+          "synonyms": ["binnenspelen"]
+        },
+        "en": {
+          "label": "Play inside",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.puzzle",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Puzzelen",
+          "synonyms": ["puzzel maken"]
+        },
+        "en": {
+          "label": "Puzzle",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.building-blocks",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Blokken bouwen",
+          "synonyms": ["bouwen", "bouwblokken"]
+        },
+        "en": {
+          "label": "Building blocks",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.draw",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Tekenen",
+          "synonyms": ["tekening maken"]
+        },
+        "en": {
+          "label": "Draw",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.colour",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Kleuren",
+          "synonyms": ["inkleuren", "kleurplaat"]
+        },
+        "en": {
+          "label": "Colour in",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.crafts",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Knutselen",
+          "synonyms": ["knutselwerk"]
+        },
+        "en": {
+          "label": "Crafts",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.clay",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Kleien",
+          "synonyms": ["met klei spelen", "plasticine"]
+        },
+        "en": {
+          "label": "Play with clay",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.board-game",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Gezelschapsspel",
+          "synonyms": ["spelletje spelen", "bordspel"]
+        },
+        "en": {
+          "label": "Board game",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.tablet",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Tablet",
+          "synonyms": ["op de tablet", "schermtijd"]
+        },
+        "en": {
+          "label": "Tablet time",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.watch-tv",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Tv kijken",
+          "synonyms": ["televisie kijken"]
+        },
+        "en": {
+          "label": "Watch TV",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.listen-to-music",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Muziek luisteren",
+          "synonyms": ["naar muziek luisteren"]
+        },
+        "en": {
+          "label": "Listen to music",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.sing",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Zingen",
+          "synonyms": ["liedje zingen"]
+        },
+        "en": {
+          "label": "Sing",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.dance",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Dansen",
+          "synonyms": ["dansje"]
+        },
+        "en": {
+          "label": "Dance",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.read-book",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Boek lezen",
+          "synonyms": ["boekje lezen", "strip lezen"]
+        },
+        "en": {
+          "label": "Read a book",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.swing",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Schommelen",
+          "synonyms": ["op de schommel"]
+        },
+        "en": {
+          "label": "Swing",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "play.sandbox",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Zandbak",
+          "synonyms": ["spelen in de zandbak"]
+        },
+        "en": {
+          "label": "Sandbox",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.swimming",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Zwemmen",
+          "synonyms": ["gaan zwemmen"]
+        },
+        "en": {
+          "label": "Swimming",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.swimming-lesson",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Zwemles",
+          "synonyms": ["zwemles volgen"]
+        },
+        "en": {
+          "label": "Swimming lesson",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.football",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Voetbal",
+          "synonyms": ["voetballen"]
+        },
+        "en": {
+          "label": "Football",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.gymnastics",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Turnen",
+          "synonyms": ["turnclub"]
+        },
+        "en": {
+          "label": "Gymnastics",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.running",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Lopen",
+          "synonyms": ["joggen"]
+        },
+        "en": {
+          "label": "Running",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.trampoline",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Trampoline springen",
+          "synonyms": ["trampoline"]
+        },
+        "en": {
+          "label": "Trampoline",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.judo",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Judo",
+          "synonyms": ["judoles"]
+        },
+        "en": {
+          "label": "Judo",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.dance-class",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Dansles",
+          "synonyms": ["dansschool"]
+        },
+        "en": {
+          "label": "Dance class",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.horse-riding",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Paardrijden",
+          "synonyms": ["paardrijles"]
+        },
+        "en": {
+          "label": "Horse riding",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.tennis",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Tennis",
+          "synonyms": ["tennisles"]
+        },
+        "en": {
+          "label": "Tennis",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.basketball",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Basketbal",
+          "synonyms": ["basket"]
+        },
+        "en": {
+          "label": "Basketball",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.hockey",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Hockey",
+          "synonyms": ["hockeytraining"]
+        },
+        "en": {
+          "label": "Hockey",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "sport.pack-sports-bag",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Sportzak maken",
+          "synonyms": ["turnzak maken", "sporttas inpakken"]
+        },
+        "en": {
+          "label": "Pack the sports bag",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.home",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Thuis",
+          "synonyms": ["huis", "bij ons thuis"]
+        },
+        "en": {
+          "label": "Home",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.swimming-pool",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Zwembad",
+          "synonyms": ["het zwembad"]
+        },
+        "en": {
+          "label": "Swimming pool",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.playground",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Speeltuin",
+          "synonyms": ["speelpleintje"]
+        },
+        "en": {
+          "label": "Playground",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.park",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Park",
+          "synonyms": ["naar het park"]
+        },
+        "en": {
+          "label": "Park",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.supermarket",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Winkel",
+          "synonyms": ["supermarkt", "boodschappen"]
+        },
+        "en": {
+          "label": "Shop",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.bakery",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Bakker",
+          "synonyms": ["bakkerij"]
+        },
+        "en": {
+          "label": "Bakery",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.library",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Bibliotheek",
+          "synonyms": ["bib"]
+        },
+        "en": {
+          "label": "Library",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.hairdresser",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Kapper",
+          "synonyms": ["naar de kapper", "haar knippen"]
+        },
+        "en": {
+          "label": "Hairdresser",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.garden",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Tuin",
+          "synonyms": ["in de tuin"]
+        },
+        "en": {
+          "label": "Garden",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.kitchen",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Keuken",
+          "synonyms": ["in de keuken"]
+        },
+        "en": {
+          "label": "Kitchen",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.bathroom",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Badkamer",
+          "synonyms": ["in de badkamer"]
+        },
+        "en": {
+          "label": "Bathroom",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.bedroom",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Slaapkamer",
+          "synonyms": ["mijn kamer"]
+        },
+        "en": {
+          "label": "Bedroom",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.living-room",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Woonkamer",
+          "synonyms": ["living", "zetel"]
+        },
+        "en": {
+          "label": "Living room",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.sports-hall",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Sporthal",
+          "synonyms": ["turnzaal"]
+        },
+        "en": {
+          "label": "Sports hall",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.forest",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Bos",
+          "synonyms": ["naar het bos", "boswandeling"]
+        },
+        "en": {
+          "label": "Forest",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "place.sea",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Zee",
+          "synonyms": ["naar de zee", "strand"]
+        },
+        "en": {
+          "label": "Seaside",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.tidy-room",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Kamer opruimen",
+          "synonyms": ["slaapkamer opruimen"]
+        },
+        "en": {
+          "label": "Tidy your room",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.feed-pet",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Huisdier eten geven",
+          "synonyms": ["kat eten geven", "hond eten geven"]
+        },
+        "en": {
+          "label": "Feed the pet",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.walk-dog",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Hond uitlaten",
+          "synonyms": ["wandelen met de hond"]
+        },
+        "en": {
+          "label": "Walk the dog",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.water-plants",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Planten water geven",
+          "synonyms": ["bloemen water geven"]
+        },
+        "en": {
+          "label": "Water the plants",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.laundry-basket",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Vuile was in de mand",
+          "synonyms": ["was in de wasmand"]
+        },
+        "en": {
+          "label": "Laundry in the basket",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.take-out-rubbish",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Vuilniszak buitenzetten",
+          "synonyms": ["vuilbak buiten zetten", "afval buiten"]
+        },
+        "en": {
+          "label": "Take out the rubbish",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.vacuum",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Stofzuigen",
+          "synonyms": ["stofzuiger"]
+        },
+        "en": {
+          "label": "Vacuum",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.help-cook",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Helpen koken",
+          "synonyms": ["mee koken", "koken"]
+        },
+        "en": {
+          "label": "Help cook",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.wash-dishes",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Afwassen",
+          "synonyms": ["vaat doen", "afwas"]
+        },
+        "en": {
+          "label": "Wash the dishes",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.empty-dishwasher",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Vaatwas uitladen",
+          "synonyms": ["vaatwasser leegmaken"]
+        },
+        "en": {
+          "label": "Empty the dishwasher",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "home.shopping",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Boodschappen doen",
+          "synonyms": ["winkelen", "naar de winkel"]
+        },
+        "en": {
+          "label": "Go shopping",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.visit-grandparents",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Naar oma en opa",
+          "synonyms": ["bij oma en opa", "bij de grootouders", "bij bomma en bompa"]
+        },
+        "en": {
+          "label": "Visit grandparents",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.visit-friend",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Bij een vriendje spelen",
+          "synonyms": ["op bezoek bij een vriend"]
+        },
+        "en": {
+          "label": "Visit a friend",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.birthday-party",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Verjaardagsfeestje",
+          "synonyms": ["verjaardag", "feestje"]
+        },
+        "en": {
+          "label": "Birthday party",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.playdate",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Speelafspraak",
+          "synonyms": ["vriendje komt spelen"]
+        },
+        "en": {
+          "label": "Playdate",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.family-time",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Samen met het gezin",
+          "synonyms": ["gezinstijd", "samen zijn"]
+        },
+        "en": {
+          "label": "Family time",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.video-call",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Videobellen",
+          "synonyms": ["beeldbellen", "bellen met oma"]
+        },
+        "en": {
+          "label": "Video call",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.hug",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Knuffelen",
+          "synonyms": ["een knuffel geven"]
+        },
+        "en": {
+          "label": "Hug",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.say-hello",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Goeiedag zeggen",
+          "synonyms": ["hallo zeggen", "begroeten"]
+        },
+        "en": {
+          "label": "Say hello",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.say-goodbye",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Dag zeggen",
+          "synonyms": ["daag zeggen", "afscheid nemen"]
+        },
+        "en": {
+          "label": "Say goodbye",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.babysitter",
+      "partOfDay": ["evening"],
+      "labels": {
+        "nl-BE": {
+          "label": "Babysit",
+          "synonyms": ["de babysit komt", "oppas"]
+        },
+        "en": {
+          "label": "Babysitter",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "social.youth-movement",
+      "partOfDay": ["afternoon"],
+      "labels": {
+        "nl-BE": {
+          "label": "Jeugdbeweging",
+          "synonyms": ["chiro", "scouts"]
+        },
+        "en": {
+          "label": "Youth movement",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "activity.zoo",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Dierentuin",
+          "synonyms": ["zoo", "naar de zoo"]
+        },
+        "en": {
+          "label": "Zoo",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "activity.cinema",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Cinema",
+          "synonyms": ["naar de film", "bioscoop"]
+        },
+        "en": {
+          "label": "Cinema",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "activity.restaurant",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Restaurant",
+          "synonyms": ["op restaurant", "uit eten"]
+        },
+        "en": {
+          "label": "Restaurant",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "activity.museum",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Museum",
+          "synonyms": ["naar het museum"]
+        },
+        "en": {
+          "label": "Museum",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "activity.day-trip",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Uitstap",
+          "synonyms": ["daguitstap", "uitje"]
+        },
+        "en": {
+          "label": "Day trip",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "calm.deep-breath",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Diep ademen",
+          "synonyms": ["rustig ademhalen"]
+        },
+        "en": {
+          "label": "Take a deep breath",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "calm.quiet-corner",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Rusthoekje",
+          "synonyms": ["naar het rustige plekje"]
+        },
+        "en": {
+          "label": "Quiet corner",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "calm.headphones-on",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Koptelefoon opzetten",
+          "synonyms": ["oorkappen op"]
+        },
+        "en": {
+          "label": "Put on headphones",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "calm.count-to-ten",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Tot tien tellen",
+          "synonyms": ["tellen tot tien"]
+        },
+        "en": {
+          "label": "Count to ten",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "calm.ask-for-help",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Hulp vragen",
+          "synonyms": ["om hulp vragen"]
+        },
+        "en": {
+          "label": "Ask for help",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "calm.take-a-break",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Pauze nemen",
+          "synonyms": ["even pauze"]
+        },
+        "en": {
+          "label": "Take a break",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "transition.all-done",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Klaar",
+          "synonyms": ["alles klaar", "gedaan"]
+        },
+        "en": {
+          "label": "All done",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "transition.stop",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Stop",
+          "synonyms": ["stoppen"]
+        },
+        "en": {
+          "label": "Stop",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "transition.five-more-minutes",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Nog 5 minuten",
+          "synonyms": ["nog even", "nog vijf minuutjes"]
+        },
+        "en": {
+          "label": "5 more minutes",
+          "synonyms": []
+        }
+      }
+    },
+    {
+      "id": "transition.change",
+      "partOfDay": ["any"],
+      "labels": {
+        "nl-BE": {
+          "label": "Verandering",
+          "synonyms": ["iets anders", "verrassing"]
+        },
+        "en": {
+          "label": "Change of plan",
+          "synonyms": []
+        }
+      }
+    }
+  ]
+}

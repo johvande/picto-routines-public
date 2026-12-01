@@ -1,0 +1,57 @@
+{
+  "$comment": "Demo on the Mac's own Ollama (QA1-4, README 'Demo on the Mac GPU'): the compose llm container cannot use the Apple GPU. Loopback, so EU. Model qwen3-ctx16k is qwen3:8b with a 16k context (infra/ollama/qwen3-ctx16k.Modelfile, QA1-2); a dev model, not a product choice (LLM-03). Thinking off (ADR-0086). 60 s timeout: the first call loads the model. Hosted fallbacks stay disabled.",
+  "seed": 42,
+  "quota": {
+    "llm": {
+      "max": 200,
+      "windowMs": 86400000
+    }
+  },
+  "selfHosted": {
+    "enabled": true,
+    "region": "eu",
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "timeoutMs": 60000,
+    "thinking": false,
+    "models": {
+      "nl-BE": "qwen3-ctx16k"
+    }
+  },
+  "fallbacks": [
+    {
+      "id": "openrouter",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_OPENROUTER_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "openai",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_OPENAI_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "gemini",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_GEMINI_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "anthropic",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_ANTHROPIC_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "mistral",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_MISTRAL_API_KEY",
+      "models": {}
+    }
+  ]
+}

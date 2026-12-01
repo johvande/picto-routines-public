@@ -1,0 +1,54 @@
+# One-time model download for the local dev stack. NOT part of the dev stack.
+#
+# Run it on purpose with `pnpm dev:models`. These services DO call outside
+# services: Ollama pulls from registry.ollama.ai and the STT fetcher downloads from
+# huggingface.co. The dev stack (dev.yml) then runs offline from the same volumes.
+#
+# Model names come from infra/compose/.env. No model is chosen here: the models are
+# picked by eval (LLM-03, PIC-05, STT-01); see docs/open-questions.md S03-3.
+
+name: picto-dev-models
+
+services:
+  llm-model:
+    image: ollama/ollama:0.12.6
+    environment:
+      MODEL: ${PICTO_DEV_LLM_MODEL:?set PICTO_DEV_LLM_MODEL in infra/compose/.env}
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - ollama serve & until ollama list >/dev/null 2>&1; do sleep 1; done; ollama pull "$$MODEL"
+    volumes:
+      - llm-models:/root/.ollama
+    restart: 'no'
+
+  embedding-model:
+    image: ollama/ollama:0.12.6
+    environment:
+      MODEL: ${PICTO_DEV_EMBEDDING_MODEL:?set PICTO_DEV_EMBEDDING_MODEL in infra/compose/.env}
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - ollama serve & until ollama list >/dev/null 2>&1; do sleep 1; done; ollama pull "$$MODEL"
+    volumes:
+      - embedding-models:/root/.ollama
+    restart: 'no'
+
+  stt-model:
+    image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+    environment:
+      MODEL: ${PICTO_DEV_STT_MODEL:?set PICTO_DEV_STT_MODEL in infra/compose/.env}
+      HF_HUB_CACHE: /home/ubuntu/.cache/huggingface/hub
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    entrypoint: ['python', '-c']
+    command:
+      - import os; from huggingface_hub import snapshot_download; snapshot_download(os.environ['MODEL'])
+    volumes:
+      - stt-models:/home/ubuntu/.cache/huggingface/hub
+    restart: 'no'
+
+volumes:
+  llm-models:
+    name: picto-dev-llm-models
+  embedding-models:
+    name: picto-dev-embedding-models
+  stt-models:
+    name: picto-dev-stt-models

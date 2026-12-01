@@ -1,0 +1,55 @@
+/* Tailwind theme and utilities only. The base reset is left out on purpose, so the
+   screens that still use app.css keep their look until a later story removes it.
+   app.css sits in the lowest layer (legacy), so its element rules (button, a, h1…)
+   never beat a utility on the new components. */
+@layer legacy, theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+/* Enter and exit animations for the shadcn/ui menu (bundled from npm). */
+@import 'tw-animate-css';
+
+@theme {
+  --color-page: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #111827;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  /* Input borders: 3.35:1 on surface, 3.07:1 on page (WCAG 1.4.11 asks 3:1). */
+  --color-line-strong: #858d99;
+  --color-accent: #0f766e;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #e6f2f1;
+  --color-unsure-soft: #fff8eb;
+  --color-unsure-ink: #b45309;
+  --color-danger: #b42318;
+
+  --font-sans:
+    'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+
+/* shadcn/ui names, mapped onto the tokens above, so a copied component gets our colours
+   and no colour of its own. Our components use the token names directly. Two shadcn names
+   clash with ours and are not mapped: `accent` (shadcn: a soft hover background; ours: the
+   teal, so write accent-soft) and `muted` (shadcn: a grey background; ours: grey text).
+   src/styles/logical-classes.ts flags the muted background and state variants of the
+   accent background in components/ui/. components.json points the shadcn CLI at a scratch
+   file, so a `shadcn add` cannot write `:root` colours or a new `@layer` here
+   (tokens.test.ts). */
+@theme inline {
+  --color-background: var(--color-page);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-accent);
+  --color-primary-foreground: var(--color-accent-ink);
+  --color-secondary: var(--color-accent-soft);
+  --color-secondary-foreground: var(--color-ink);
+  --color-accent-foreground: var(--color-accent-ink);
+  --color-muted-foreground: var(--color-muted);
+  --color-destructive: var(--color-danger);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line-strong);
+  --color-ring: var(--color-accent);
+}

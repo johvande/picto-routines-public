@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "2d8b4c9a-5e3f-4b0c-9d4a-7f6e5c4d3b03",
+  "childId": "9c3e1a4f-6d5b-4a8c-8f3e-4b5a6c7d8e03",
+  "workspaceId": null,
+  "title": "Βράδυ (δοκιμή γραφής)",
+  "locale": "el-GR",
+  "partOfDay": "evening",
+  "steps": [
+    {
+      "id": "s1",
+      "conceptId": "meal.dinner",
+      "label": "Δείπνο",
+      "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-avondeten" },
+      "match": { "method": "hybrid-retrieval", "confidence": 0.86 },
+      "time": "18:30"
+    },
+    {
+      "id": "s2",
+      "conceptId": "hygiene.bath",
+      "label": "Μπάνιο",
+      "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-bad" },
+      "match": { "method": "hybrid-retrieval", "confidence": 0.84 }
+    },
+    {
+      "id": "s3",
+      "conceptId": "hygiene.brush-teeth",
+      "label": "Βούρτσισμα δοντιών",
+      "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-tanden-poetsen" },
+      "match": { "method": "child-memory", "confidence": 1 }
+    },
+    {
+      "id": "s4",
+      "conceptId": "sleep.go-to-bed",
+      "label": "Ύπνος",
+      "symbol": { "kind": "set", "setId": "sclera", "setVersion": "2026.10-import1", "symbolId": "EXAMPLE-slapen" },
+      "match": { "method": "hybrid-retrieval", "confidence": 0.9 },
+      "time": "20:00"
+    }
+  ],
+  "layout": {
+    "template": "horizontal-row",
+    "templateVersion": "1.0.0",
+    "paper": { "size": "Letter", "orientation": "landscape" },
+    "options": { "doneBox": true, "cutLines": false }
+  },
+  "provenance": { "inputMode": "manual", "leftEu": false }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // dist-boot.test.ts runs the compiled API (node dist/server.js) from the built packages (W-1).
+    "test": {
+      "dependsOn": ["$TURBO_EXTENDS$", "build"]
+    }
+  }
+}

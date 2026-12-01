@@ -1,0 +1,22 @@
+{
+  "$comment": "PROPOSED starting values from docs/evals.md. Johan signs these off in story S-31 (QA-02). Fractions 0 to 1; regression values are maximum allowed drops (or rises for WER) against main.",
+  "status": "proposed",
+  "enableLocale": {
+    "schemaValidityAfterRetry": 1.0,
+    "stepSplitAccuracy": 0.9,
+    "conceptAccuracy": 0.9,
+    "symbolTop1Accuracy": 0.8,
+    "top3Recall": 0.95,
+    "consistency": 0.98,
+    "werMax": 0.15
+  },
+  "regression": {
+    "schemaValidityAfterRetry": 0.0,
+    "stepSplitAccuracy": 0.02,
+    "conceptAccuracy": 0.02,
+    "symbolTop1Accuracy": 0.02,
+    "top3Recall": 0.02,
+    "consistency": 0.0,
+    "werRise": 0.02
+  }
+}

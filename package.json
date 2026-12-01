@@ -1,0 +1,48 @@
+{
+  "name": "picto-routines",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx --conditions=development infra/scripts/dev.ts up",
+    "dev:apps": "tsx --conditions=development infra/scripts/dev.ts apps",
+    "dev:env": "tsx --conditions=development infra/scripts/dev.ts env",
+    "dev:down": "tsx --conditions=development infra/scripts/dev.ts down",
+    "dev:models": "tsx --conditions=development infra/scripts/dev.ts models",
+    "staging:up": "bash scripts/staging-up.sh",
+    "staging:down": "bash scripts/staging-down.sh",
+    "build": "turbo run build",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:db": "tsx --conditions=development infra/scripts/stack-env.ts pnpm test",
+    "db:migrate": "tsx --conditions=development infra/scripts/stack-env.ts pnpm --filter @picto/api db:migrate",
+    "test:e2e": "pnpm --filter @picto/web test:e2e",
+    "test:pdf": "pnpm --filter @picto/renderer test:pdf",
+    "eval": "tsx --conditions=development evals/runner/cli.ts",
+    "render": "tsx --conditions=development packages/renderer/src/cli/render.ts",
+    "privacy:lint": "tsx --conditions=development packages/config/src/privacy-lint-cli.ts",
+    "providers:gate": "tsx --conditions=development packages/config/src/provider-gate-cli.ts",
+    "schema:validate": "pnpm --filter @picto/schema schema:validate",
+    "symbols:import": "pnpm db:migrate && tsx --conditions=development infra/scripts/stack-env.ts pnpm --filter @picto/symbols symbols:import",
+    "symbols:index": "pnpm db:migrate && tsx --conditions=development infra/scripts/stack-env.ts pnpm --filter @picto/api symbols:index",
+    "symbols:licence-check": "tsx --conditions=development infra/scripts/stack-env.ts pnpm --filter @picto/symbols symbols:licence-check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.13.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.10",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.1"
+  }
+}

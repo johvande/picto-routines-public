@@ -1,0 +1,81 @@
+{
+  "_fixture": {
+    "synthetic": true,
+    "recorded": false,
+    "note": "Hand-written model answers for eval case nl-BE/nl-001 (the Lukas morning sentence), S-12, in the parse-steps 1.1.0 shape (with source). Not produced by any model. `liveFailureStep0` is the first step as the dev models answered it in the live run of 31 Oct 2026 (daily.wake-up, intent wake up), with the source field added by hand. The live test (lukas.live.test.ts) is the real check."
+  },
+  "parseSteps": {
+    "steps": [
+      {
+        "intent": "get up",
+        "conceptHint": "daily.get-up",
+        "source": "opstaan",
+        "time": null,
+        "notes": null
+      },
+      {
+        "intent": "go to the toilet",
+        "conceptHint": "hygiene.toilet",
+        "source": "plassen",
+        "time": null,
+        "notes": null
+      },
+      {
+        "intent": "get dressed",
+        "conceptHint": "dressing.get-dressed",
+        "source": "aankleden",
+        "time": null,
+        "notes": null
+      },
+      {
+        "intent": "breakfast",
+        "conceptHint": "meal.breakfast",
+        "source": "ontbijt",
+        "time": null,
+        "notes": null
+      },
+      {
+        "intent": "brush teeth",
+        "conceptHint": "hygiene.brush-teeth",
+        "source": "tanden poetsen",
+        "time": null,
+        "notes": null
+      },
+      {
+        "intent": "put on coat",
+        "conceptHint": "dressing.coat-on",
+        "source": "jas aan",
+        "time": null,
+        "notes": null
+      },
+      {
+        "intent": "cycle to school",
+        "conceptHint": "travel.cycle-to-school",
+        "source": "fiets naar school",
+        "time": null,
+        "notes": null
+      }
+    ],
+    "partOfDay": "morning",
+    "layoutSuggestion": null
+  },
+  "liveFailureStep0": {
+    "intent": "wake up",
+    "conceptHint": "daily.wake-up",
+    "source": "opstaan",
+    "time": null,
+    "notes": null
+  },
+  "localiseLabels": {
+    "title": "Ochtend",
+    "labels": [
+      "Opstaan",
+      "Plassen",
+      "Aankleden",
+      "Ontbijt",
+      "Tanden poetsen",
+      "Jas aan",
+      "Fiets naar school"
+    ]
+  }
+}

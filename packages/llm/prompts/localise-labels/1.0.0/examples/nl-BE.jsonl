@@ -1,0 +1,1 @@
+{"input":{"locale":"nl-BE","text":"Na school: boekentas uitpakken, vieruurtje, om half vijf huiswerk, buiten spelen.","steps":[{"intent":"unpack the school bag"},{"intent":"snack"},{"intent":"homework"},{"intent":"play outside"}]},"output":{"title":"Na school","labels":["Boekentas uitpakken","Vieruurtje","Huiswerk","Buiten spelen"]}}

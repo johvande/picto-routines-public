@@ -1,0 +1,10 @@
+{
+  "$comment": "Where each adapter processes data (LLM-02, PRV-04). The one source of truth for adapter regions: the adapters, the router rule and the API provider list (S21-9) all read this file. A hosted provider stays non-eu until its processor register row (docs/privacy-requirements.md section 3) confirms EU processing; Mistral included (S13-3).",
+  "self-hosted": "eu",
+  "openrouter": "non-eu",
+  "openai": "non-eu",
+  "gemini": "non-eu",
+  "anthropic": "non-eu",
+  "mistral": "non-eu",
+  "xai": "non-eu"
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+# Playwright output (pnpm test:e2e)
+playwright-report/
+test-results/
+.DS_Store
+*.log
+.env
+.env.*
+# The staging example is a template. The filled-in file matches .env.* and stays ignored.
+!.env.staging.example
+__pycache__/
+out.pdf
+# Symbol import reports (pnpm symbols:import); attach to the PR when a review needs them.
+imports/

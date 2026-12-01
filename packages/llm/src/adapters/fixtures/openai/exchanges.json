@@ -1,0 +1,115 @@
+{
+  "_fixture": {
+    "synthetic": true,
+    "recorded": false,
+    "apiVersion": "OpenAI Chat Completions API v1 (POST /v1/chat/completions, tools with function calling)",
+    "note": "Hand-written from the public API shape, NOT recorded from the live API (no keys, no network in S-13). Re-record against the real API before this adapter is enabled (open question S13-1)."
+  },
+  "request": {
+    "headers": { "authorization": "Bearer {{API_KEY}}" },
+    "url": "https://api.openai.com/v1/chat/completions",
+    "body": {
+      "model": "placeholder-model",
+      "messages": [
+        { "role": "system", "content": "Split the routine into steps." },
+        { "role": "user", "content": "opstaan, plassen" }
+      ],
+      "temperature": 0,
+      "seed": 42,
+      "max_completion_tokens": 512,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "parse_steps",
+            "description": "Return the structured result.",
+            "parameters": {
+              "type": "object",
+              "properties": { "steps": { "type": "array", "items": { "type": "string" } } },
+              "required": ["steps"]
+            }
+          }
+        }
+      ],
+      "tool_choice": { "type": "function", "function": { "name": "parse_steps" } }
+    }
+  },
+  "toolCall": {
+    "status": 200,
+    "body": {
+      "id": "chatcmpl-synthetic-1",
+      "object": "chat.completion",
+      "created": 1793433600,
+      "model": "placeholder-model-2026-01-01",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "tool_calls": [
+              {
+                "id": "call_synthetic_1",
+                "type": "function",
+                "function": {
+                  "name": "parse_steps",
+                  "arguments": "{\"steps\":[\"opstaan\",\"plassen\"]}"
+                }
+              }
+            ]
+          },
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": { "prompt_tokens": 61, "completion_tokens": 12, "total_tokens": 73 }
+    }
+  },
+  "refusal": {
+    "status": 200,
+    "body": {
+      "id": "chatcmpl-synthetic-2",
+      "object": "chat.completion",
+      "created": 1793433600,
+      "model": "placeholder-model-2026-01-01",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": "ECHO opstaan, plassen: I can't help with that."
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": { "prompt_tokens": 61, "completion_tokens": 9, "total_tokens": 70 }
+    }
+  },
+  "rateLimit": {
+    "status": 429,
+    "body": {
+      "error": {
+        "message": "Rate limit reached. ECHO opstaan",
+        "type": "requests",
+        "param": null,
+        "code": "rate_limit_exceeded"
+      }
+    }
+  },
+  "serverError": {
+    "status": 500,
+    "body": {
+      "error": {
+        "message": "The server had an error while processing your request. ECHO opstaan",
+        "type": "server_error",
+        "param": null,
+        "code": null
+      }
+    }
+  },
+  "malformed": {
+    "status": 200,
+    "body": "{\"id\":\"chatcmpl-synthetic-3\",\"choices\":[{\"message\":{\"content\":\"ECHO opstaan"
+  }
+}

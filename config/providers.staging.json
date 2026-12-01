@@ -1,0 +1,51 @@
+{
+  "$comment": "LLM providers for the staging profile (S-13). Same rules as providers.production.json: placeholders only, no locale enabled, every hosted fallback disabled, and pnpm providers:gate checks enabled providers against the processor register. Not yet selected by PICTO_ENV (S13-8).",
+  "seed": 42,
+  "quota": {
+    "llm": { "max": 200, "windowMs": 86400000 }
+  },
+  "selfHosted": {
+    "enabled": true,
+    "region": "eu",
+    "baseUrl": "https://self-hosted-llm.invalid/v1",
+    "timeoutMs": 30000,
+    "models": {}
+  },
+  "fallbacks": [
+    {
+      "id": "openrouter",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_OPENROUTER_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "openai",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_OPENAI_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "gemini",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_GEMINI_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "anthropic",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_ANTHROPIC_API_KEY",
+      "models": {}
+    },
+    {
+      "id": "mistral",
+      "enabled": false,
+      "region": "non-eu",
+      "authEnv": "PICTO_MISTRAL_API_KEY",
+      "models": {}
+    }
+  ]
+}

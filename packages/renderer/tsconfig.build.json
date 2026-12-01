@@ -1,0 +1,12 @@
+{
+  // src/ to dist/ for plain Node (W-1). Same depth as src/, so paths from import.meta.dirname
+  // and relative JSON imports resolve alike from both. tsconfig.json type-checks the rest.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

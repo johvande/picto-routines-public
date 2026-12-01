@@ -1,0 +1,129 @@
+/* Routine editor (S-22, PLT-03): one column on a phone, form and steps side by side on a
+   wide screen. Logical properties only, so a right-to-left layout stays possible. */
+
+/* In the legacy layer with app.css (declared in styles/tokens.css): the cascade between the
+   legacy files stays as it was, and Tailwind utilities win over all of them. */
+@layer legacy {
+  .routine-editor {
+    max-inline-size: 75rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .routine-editor-columns {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    /* Before the cards exist the type screen is one centred column (design 6.1). A class,
+       not :has(> :only-child): WebKit does not restyle that when the cards arrive. */
+    .routine-editor-columns.with-cards {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+    }
+  }
+
+  .routine-editor textarea,
+  .routine-editor select {
+    inline-size: 100%;
+    font: inherit;
+  }
+
+  .routine-editor textarea {
+    min-block-size: 8rem;
+  }
+
+  .routine-editor button,
+  .routine-editor select {
+    min-block-size: 3rem;
+    min-inline-size: 3rem;
+    /* Tighter than the page-level buttons, so a step's actions stay on one row on a phone. */
+    padding-block: 0.25rem;
+    padding-inline: 0.5rem;
+    font: inherit;
+  }
+
+  .routine-editor :focus-visible {
+    outline: 3px solid;
+    outline-offset: 2px;
+  }
+
+  /* Text for screen readers only: still read, not shown. */
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .routine-editor [aria-disabled='true'] {
+    opacity: 0.6;
+  }
+
+  /* The symbol and photo picker dialogs are styled with utilities (SymbolPicker.tsx). */
+
+  /* Layout picker and print preview (S-24): one column on a phone, side by side from 60rem. */
+  .routine-editor-print {
+    display: grid;
+    gap: 1.5rem;
+    margin-block-start: 1.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    .routine-editor-print {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+    }
+  }
+
+  .layout-picker fieldset {
+    margin-block-end: 1rem;
+  }
+
+  .layout-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-block-size: 3rem;
+    margin-inline-end: 1rem;
+  }
+
+  .layout-choice input {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  .layout-tip {
+    margin-block: 0.25rem 0;
+    font-size: 0.95rem;
+  }
+
+  .layout-custom input {
+    min-block-size: 3rem;
+    font: inherit;
+  }
+
+  .preview-pages {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The page as printed, on a grey surround so the white page edge shows. */
+  .preview-pages img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    border: 1px solid GrayText;
+    background: white;
+  }
+
+  /* Older pages while the new version renders. */
+  .preview-stale {
+    opacity: 0.5;
+  }
+}

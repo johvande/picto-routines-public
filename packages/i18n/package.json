@@ -1,0 +1,25 @@
+{
+  "name": "@picto/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@formatjs/intl": "^6.1.4",
+    "cldr-core": "^49.0.0"
+  },
+  "devDependencies": {
+    "intl-messageformat": "^12.1.4",
+    "vitest": "^5.0.5"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": [
+    "config/locales.json",
+    "config/providers.*.json",
+    "config/retrieval.json",
+    "config/symbol-sets.json",
+    "docs/privacy-requirements.md",
+    "packages/llm/src/adapters/regions.json",
+    "eslint.config.js"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "test": {
+      "dependsOn": ["^typecheck"],
+      "env": ["PICTO_DATABASE_URL", "PICTO_S3_*"],
+      "outputs": []
+    },
+    "dev": {
+      "passThroughEnv": ["PICTO_*"],
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

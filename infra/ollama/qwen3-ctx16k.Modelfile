@@ -1,0 +1,5 @@
+# qwen3:8b with a 16k context (QA1-2): the nl-BE step prompt is about 6.2k tokens and
+# Ollama silently cuts anything over its 4096-token default. Dev only (config/providers.dev-mac.json).
+# ollama create qwen3-ctx16k -f infra/ollama/qwen3-ctx16k.Modelfile
+FROM qwen3:8b
+PARAMETER num_ctx 16384

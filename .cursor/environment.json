@@ -1,0 +1,4 @@
+{
+  "install": "corepack enable && pnpm install --frozen-lockfile",
+  "start": "sudo service docker start && pnpm dev:env && docker compose -f infra/compose/dev.yml --env-file infra/compose/.env up --detach --wait postgres s3 && docker compose -f infra/compose/dev.yml --env-file infra/compose/.env --profile init run --rm s3-init"
+}

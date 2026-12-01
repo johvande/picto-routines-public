@@ -1,0 +1,36 @@
+/* The tips page: a calm reading column. Logical properties only (I18N-04). */
+@layer legacy {
+  .guide ul {
+    margin-block: 0 1rem;
+    padding-inline-start: 1.25rem;
+  }
+
+  .guide section li {
+    margin-block-end: 0.6rem;
+  }
+
+  .guide nav {
+    margin-block-end: 1.5rem;
+    padding-block: 0.25rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+
+  .guide nav ul {
+    margin-block-end: 0.5rem;
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  .guide h2:focus {
+    outline: none;
+  }
+
+  .guide-note {
+    margin-block-start: 1.5rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
+  }
+}
